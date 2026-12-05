@@ -1,29 +1,26 @@
+🍵 Matcha Cuisine
 
-# 🍵 Matcha Cuisine
+Welcome to the Matcha Cuisine project! 🌿
 
-The official food ordering website and custom Discord bot for Matcha Cuisine.
+This repository contains the code for the Matcha Cuisine food ordering website and our custom Discord bot, Matcha.
 
-## Project Components
+✿ What’s included?
 
-- `website/` — Food ordering website
-- `bot/` — Custom Matcha Discord bot
-- `docs/` — Setup instructions and project documentation
+* Website — Browse the menu, add foods to your basket, and place orders.
+* Matcha Bot — Creates and manages order tickets in Discord.
+* Database — Stores food details, member profiles, and orders.
 
-## Technology Stack
+✿ What we’re using
 
-- GitHub — Source code and version control
-- Cloudflare Pages — Website hosting
-- Supabase — Database and backend
-- Python and discord.py — Discord bot
+* GitHub for coding and saving changes
+* Cloudflare Pages for website hosting
+* Supabase for the database and backend
+* Python for Matcha
 
-## Development
+✿ Current status
 
-This project is currently in development.
+Currently in development! Everything will be tested privately before the website goes live.
 
-Testing will take place in a private environment using mock orders before any approved changes are published.
+✿ Important
 
-## Security
-
-- Never commit bot tokens, passwords, or private API keys.
-- Store secrets in environment variables or secure deployment settings.
-- Keep member information and order data private.
+Never share or upload private keys, passwords, or the Matcha bot token. Keep all member and order information secure.
