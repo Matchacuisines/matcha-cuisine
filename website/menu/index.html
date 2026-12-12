@@ -1,0 +1,197 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="description" content="Explore the Matcha Cuisine regular and seasonal food menus.">
+  <title>Menu | Matcha Cuisine</title>
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --matcha: #B8D5A0;
+      --cream: #FFFDF7;
+      --linen: #F5F3EE;
+      --jade: #28563F;
+      --gold: #D6B76A;
+      --text: #28352B;
+      --muted: #526257;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: "Nunito", "Avenir Next", Avenir, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--jade);
+    }
+
+    main {
+      width: min(100% - 2rem, 64rem);
+      margin: 0 auto;
+      padding-bottom: 3rem;
+    }
+
+    .menu-hero {
+      margin: 1.5rem 0 2rem;
+      padding: clamp(2rem, 8vw, 4rem) 1.25rem;
+      border: 1px solid rgba(40, 86, 63, 0.12);
+      border-radius: 1.5rem;
+      background:
+        radial-gradient(
+          ellipse at 12% 15%,
+          rgba(184, 213, 160, 0.48),
+          transparent 45%
+        ),
+        radial-gradient(
+          ellipse at 90% 10%,
+          rgba(214, 183, 106, 0.18),
+          transparent 40%
+        ),
+        linear-gradient(180deg, var(--cream), #F7FAF1);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      color: var(--jade);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      color: var(--jade);
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 7vw, 3.25rem);
+    }
+
+    .menu-hero p {
+      max-width: 38rem;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .menu-section {
+      margin-top: 2rem;
+      padding: clamp(1.25rem, 5vw, 2rem);
+      border: 1px solid rgba(40, 86, 63, 0.12);
+      border-radius: 1.25rem;
+      background: white;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.65rem;
+    }
+
+    .menu-section p {
+      color: var(--muted);
+    }
+
+    .menu-note {
+      margin-bottom: 0;
+      padding: 1rem;
+      border-radius: 0.85rem;
+      background: var(--linen);
+    }
+
+    .back-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid rgba(40, 86, 63, 0.25);
+      border-radius: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main>
+    <header class="menu-hero">
+      <p class="eyebrow">Fresh from Matcha Cuisine</p>
+      <h1>Our Menu</h1>
+      <p>
+        Discover your favourites, explore seasonal treats,
+        and find something lovely to enjoy with our community.
+      </p>
+    </header>
+
+    <section class="menu-section" id="regular-menu"
+      aria-labelledby="regular-menu-title">
+      <h2 id="regular-menu-title">Regular Menu</h2>
+      <p>
+        Our regular food collection will appear here once the approved
+        menu items, images, and prices are connected.
+      </p>
+      <p class="menu-note">
+        Menu items and prices will be displayed here after the menu
+        data is connected.
+      </p>
+    </section>
+
+    <section class="menu-section" id="seasonal-menu"
+      aria-labelledby="seasonal-menu-title">
+      <h2 id="seasonal-menu-title">Seasonal Menu</h2>
+      <p>
+        Discover seasonal foods when they are available.
+        Seasonal items and their approved prices will appear here
+        once the seasonal schedule and menu data are connected.
+      </p>
+      <p class="menu-note">
+        Seasonal availability and pricing will follow the configured
+        schedule. No placeholder prices are being presented as real prices.
+      </p>
+    </section>
+
+    <a class="back-link" href="/#home">← Back to Home</a>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+</body>
+</html>
