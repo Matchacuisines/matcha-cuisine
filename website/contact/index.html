@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#edf3e5">
+  <meta name="description" content="Need help with Matcha Cuisine? Contact our community through our official Discord support channel.">
+  <title>Contact Us | Matcha Cuisine</title>
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
+  <style>
+    :root {
+      --green: #456b4c;
+      --dark-green: #294b32;
+      --cream: #fffdf5;
+      --gold: #c4a45b;
+      --text: #344638;
+      --muted: #748173;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .contact-page {
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding: 75px 22px 68px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 20%, #ffffffc9 0 7%, transparent 8%),
+        radial-gradient(circle at 88% 28%, #ffffffb8 0 9%, transparent 10%),
+        linear-gradient(145deg, #e8f0df, #fdf8e9 60%, #d9e7d0);
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 7vw, 62px);
+      line-height: 1.2;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero p:last-child {
+      max-width: 570px;
+      margin: 17px auto 0;
+      color: #657365;
+      font-size: 16px;
+    }
+
+    .container {
+      width: min(900px, 100% - 36px);
+      margin: 0 auto;
+    }
+
+    .contact-section {
+      padding: 60px 0 75px;
+    }
+
+    .contact-card {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 38px 30px;
+      border: 1px solid #e2e9dc;
+      border-radius: 25px;
+      background: #ffffff;
+      box-shadow: 0 12px 35px #35543b0c;
+      text-align: center;
+    }
+
+    .contact-icon {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      place-items: center;
+      border-radius: 24px;
+      background: #edf3e7;
+      font-size: 37px;
+    }
+
+    .contact-card h2 {
+      margin: 0 0 13px;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 5vw, 36px);
+      line-height: 1.25;
+    }
+
+    .contact-card > p {
+      margin: 0 auto;
+      max-width: 480px;
+      color: #687568;
+      font-size: 15px;
+    }
+
+    .support-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 27px;
+      padding: 14px 24px;
+      border: 2px solid var(--green);
+      border-radius: 999px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .support-button:hover {
+      transform: translateY(-2px);
+      background: var(--dark-green);
+    }
+
+    .support-note {
+      margin-top: 20px !important;
+      color: var(--muted) !important;
+      font-size: 13px !important;
+    }
+
+    .bottom-note {
+      margin-top: 25px;
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .closing {
+      padding: 35px 20px;
+      background: #e9f0e2;
+      text-align: center;
+    }
+
+    .closing p {
+      margin: 0;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+    }
+
+    .closing span {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 58px 20px;
+      }
+
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .contact-section {
+        padding: 42px 0 55px;
+      }
+
+      .contact-card {
+        padding: 30px 20px;
+      }
+
+      .support-button {
+        width: 100%;
+        padding: 14px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main class="contact-page">
+    <section class="hero">
+      <p class="eyebrow">We're here for you</p>
+      <h1>୨ৎ Contact Us ୨ৎ</h1>
+      <p>
+        Have a question or need a little help?
+        Don't worry, we've got you! 🍵💚
+      </p>
+    </section>
+
+    <div class="container">
+      <section class="contact-section">
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">💌</div>
+
+          <h2>Need help with something?</h2>
+
+          <p>
+            Whether you have a question about an order,
+            need assistance, or just want to reach out,
+            you can contact us through our official
+            Matcha Cuisine Discord support channel!
+          </p>
+
+          <a
+            class="support-button"
+            href="https://discord.com/channels/1480343107525546200/1542027246376718437"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 Contact Us on Discord
+          </a>
+
+          <p class="support-note">
+            You'll need to be in our Discord server and
+            have permission to view the support channel.
+          </p>
+        </div>
+
+        <p class="bottom-note">
+          We're happy to help! ୨ৎ
+        </p>
+      </section>
+    </div>
+
+    <section class="closing">
+      <p>Made with love & a little matcha magic 🍵</p>
+      <span>matcha • cuisine • bloxburg</span>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="/js/header.js"></script>
+  <script>
+    fetch("/components/footer.html")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Footer could not be loaded.");
+        }
+        return response.text();
+      })
+      .then(html => {
+        document.querySelector("[data-site-footer]").innerHTML = html;
+      })
+      .catch(error => {
+        console.error("Matcha Cuisine footer:", error);
+      });
+  </script>
+</body>
+</html>
