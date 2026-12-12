@@ -1,0 +1,344 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="description" content="Welcome to Matcha Cuisine. Explore our menu and discover our matcha-inspired community.">
+  <title>Matcha Cuisine</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --matcha: #B8D5A0;
+      --cream: #FFFDF7;
+      --linen: #F5F3EE;
+      --jade: #28563F;
+      --gold: #D6B76A;
+      --text: #28352B;
+      --muted: #526257;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: "Nunito", "Avenir Next", Avenir, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--jade); }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.875rem clamp(1rem, 4vw, 2.5rem);
+      border-bottom: 1px solid rgba(40, 86, 63, 0.12);
+      background: var(--cream);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--jade);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      place-items: center;
+      border-radius: 1rem;
+      background: var(--linen);
+      font-size: 1.35rem;
+    }
+
+    .menu-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid rgba(40, 86, 63, 0.25);
+      border-radius: 0.8rem;
+      background: var(--cream);
+      color: var(--jade);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .site-nav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.25rem);
+      right: 1rem;
+      left: 1rem;
+      padding: 0.75rem;
+      border: 1px solid rgba(40, 86, 63, 0.14);
+      border-radius: 1rem;
+      background: var(--cream);
+      box-shadow: 0 0.75rem 2rem rgba(40, 53, 43, 0.08);
+    }
+
+    .site-nav[data-open="true"] {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.65rem;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      background: var(--linen);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3.5rem, 12vw, 7rem) 1.25rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 12% 15%, rgba(184, 213, 160, 0.42), transparent 42%),
+        radial-gradient(ellipse at 88% 10%, rgba(214, 183, 106, 0.14), transparent 35%),
+        linear-gradient(180deg, var(--cream), #F7FAF1);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: 0;
+      width: 13rem;
+      height: 5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.66);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: 2rem;
+      left: -4rem;
+    }
+
+    .hero::after {
+      right: -5rem;
+      bottom: 2rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 48rem;
+      margin: 0 auto;
+    }
+
+    h1, h2 {
+      color: var(--jade);
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 38rem;
+      margin: 0 auto 1.75rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid var(--jade);
+      border-radius: 0.9rem;
+      background: var(--jade);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:focus-visible,
+    .menu-toggle:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    main section:not(.hero) {
+      width: min(100% - 2rem, 64rem);
+      margin: 0 auto;
+      padding: 3rem 0;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.75rem;
+    }
+
+    .welcome-panel {
+      padding: clamp(1.25rem, 5vw, 2rem);
+      border: 1px solid rgba(40, 86, 63, 0.12);
+      border-radius: 1.25rem;
+      background: var(--linen);
+    }
+
+    .welcome-panel p { margin-bottom: 0; color: var(--muted); }
+
+    .site-footer {
+      padding: 1.5rem 1rem;
+      border-top: 1px solid rgba(40, 86, 63, 0.12);
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 700px) {
+      .menu-toggle { display: none; }
+
+      .site-nav {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Matcha Cuisine home">
+      <span class="brand-mark" aria-hidden="true">🍃</span>
+      <span>Matcha Cuisine</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+    >
+      Menu
+    </button>
+
+    <nav
+      class="site-nav"
+      id="primary-navigation"
+      aria-label="Main navigation"
+      data-open="false"
+    >
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">A little cloud of matcha magic.</h1>
+        <p>
+          Welcome to Matcha Cuisine. Explore our menu and discover
+          our matcha-inspired community.
+        </p>
+        <a class="button" href="#menu">Explore the Menu</a>
+      </div>
+    </section>
+
+    <section id="menu" aria-labelledby="menu-title">
+      <div class="welcome-panel">
+        <h2 id="menu-title">Our Menu</h2>
+        <p>
+          Our menu will appear here once the menu data and food cards
+          are connected.
+        </p>
+      </div>
+    </section>
+
+    <section id="memberships" aria-labelledby="memberships-title">
+      <h2 id="memberships-title">Memberships</h2>
+      <p>
+        Membership details will be shown here after the approved benefits
+        and role verification rules are connected.
+      </p>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About Matcha Cuisine</h2>
+      <p>A matcha-inspired community for our customers and Discord members.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>
+        Community support details will be added after the official Discord
+        support link is confirmed.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Matcha Cuisine · A little cloud of matcha magic.</p>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      navigation.dataset.open = String(!isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navigation.dataset.open = "false";
+      }
+    });
+  </script>
+</body>
+</html>
