@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="robots" content="noindex">
+  <title>Page Not Found | Matcha Cuisine</title>
+  <style>
+    :root {
+      --matcha: #B8D5A0;
+      --cream: #FFFDF7;
+      --jade: #28563F;
+      --gold: #D6B76A;
+      --text: #28352B;
+      --muted: #657366;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at top left, #e7f0dc, transparent 55%),
+        radial-gradient(ellipse at bottom right, #f2e8c9, transparent 48%),
+        var(--cream);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    .card {
+      width: min(100%, 540px);
+      padding: clamp(26px, 7vw, 48px);
+      text-align: center;
+      background: rgba(255, 253, 247, 0.94);
+      border: 1px solid #dce6d3;
+      border-radius: 30px;
+      box-shadow: 0 18px 55px rgba(40, 86, 63, 0.09);
+    }
+
+    .brand {
+      margin-bottom: 24px;
+      color: var(--jade);
+      font-weight: 800;
+      letter-spacing: .4px;
+    }
+
+    .brand span { color: #ad8b37; }
+
+    .illustration {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      background: #edf4e6;
+      border: 1px solid #d9e6cf;
+      border-radius: 38px;
+      font-size: 64px;
+      transform: rotate(-3deg);
+    }
+
+    .code {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(56px, 15vw, 82px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      color: var(--jade);
+      font-size: clamp(24px, 6vw, 32px);
+    }
+
+    .message {
+      max-width: 360px;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border: 1px solid var(--jade);
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 750;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .primary {
+      background: var(--jade);
+      color: white;
+    }
+
+    .secondary {
+      background: transparent;
+      color: var(--jade);
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">🍵 Matcha <span>Cuisine</span></div>
+
+    <div class="illustration" aria-hidden="true">🍃</div>
+
+    <p class="code">404</p>
+    <h1>Oopsie, wrong path! ♡</h1>
+
+    <p class="message">
+      Looks like this little page wandered off into the tea garden.
+      Let's get you back to something lovely!
+    </p>
+
+    <nav class="actions" aria-label="Helpful links">
+      <a class="button primary" href="/">⌂ Back to Home</a>
+      <a class="button secondary" href="/menu/">♡ Explore the Menu</a>
+    </nav>
+
+    <div class="footer">
+      Made with matcha, love & a little sprinkle of jade. 💚
+    </div>
+  </main>
+</body>
+</html>
