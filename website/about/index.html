@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#edf3e5">
+  <meta name="description" content="Learn about Matcha Cuisine, our affordable Bloxburg food, fun events, amazing chefs, and Matchi claw machines.">
+  <title>About Us | Matcha Cuisine</title>
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
+  <style>
+    :root {
+      --green: #456b4c;
+      --dark-green: #294b32;
+      --sage: #dce8d3;
+      --cream: #fffdf5;
+      --gold: #c4a45b;
+      --text: #344638;
+      --muted: #748173;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .about-page {
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding: 78px 22px 72px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 20%, #ffffffc9 0 7%, transparent 8%),
+        radial-gradient(circle at 88% 28%, #ffffffb8 0 9%, transparent 10%),
+        linear-gradient(145deg, #e8f0df, #fdf8e9 60%, #d9e7d0);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      color: #66845b;
+      opacity: 0.3;
+      font-size: 35px;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      content: "✿";
+      top: 24px;
+      left: 9%;
+    }
+
+    .hero::after {
+      content: "❋";
+      right: 10%;
+      bottom: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p {
+      overflow-wrap: anywhere;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 7vw, 65px);
+      line-height: 1.15;
+    }
+
+    .hero .tagline {
+      margin: 15px 0 0;
+      color: var(--green);
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    .established {
+      margin-top: 19px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-decoration {
+      margin-top: 22px;
+      color: var(--gold);
+      letter-spacing: 9px;
+    }
+
+    .container {
+      width: min(1050px, 100% - 36px);
+      margin: 0 auto;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 0 42px;
+      text-align: center;
+    }
+
+    .section-label {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .intro h2,
+    .offer-heading h2 {
+      margin: 0 0 16px;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.25;
+    }
+
+    .intro p {
+      margin: 0;
+      color: #657365;
+      font-size: 16px;
+    }
+
+    .offer-section {
+      padding: 28px 0 76px;
+    }
+
+    .offer-heading {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .offer-heading h2 {
+      margin-bottom: 8px;
+    }
+
+    .offer-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .offer-card {
+      padding: 27px;
+      border: 1px solid #e2e9dc;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px #35543b0a;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px #35543b12;
+    }
+
+    .offer-icon {
+      display: grid;
+      width: 53px;
+      height: 53px;
+      margin-bottom: 17px;
+      place-items: center;
+      border-radius: 17px;
+      background: #edf3e7;
+      font-size: 26px;
+    }
+
+    .offer-card h3 {
+      margin: 0 0 9px;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+
+    .offer-card p {
+      margin: 0;
+      color: #687568;
+      font-size: 15px;
+    }
+
+    .owners {
+      margin-bottom: 66px;
+      padding: 32px 24px;
+      border: 1px solid #e4e8d8;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #f0f5e9, #fffaf0);
+      text-align: center;
+    }
+
+    .owners h2 {
+      margin: 0 0 8px;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+    }
+
+    .owners p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .closing {
+      padding: 38px 20px;
+      background: #e9f0e2;
+      text-align: center;
+    }
+
+    .closing p {
+      margin: 0;
+      color: var(--dark-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+    }
+
+    .closing span {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    [data-site-header],
+    [data-site-footer] {
+      width: 100%;
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        padding: 65px 20px 58px;
+      }
+
+      .container {
+        width: min(100% - 28px, 520px);
+      }
+
+      .intro {
+        padding: 48px 0 32px;
+      }
+
+      .offer-section {
+        padding: 22px 0 52px;
+      }
+
+      .offer-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .offer-card {
+        padding: 23px;
+      }
+
+      .owners {
+        margin-bottom: 45px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main class="about-page">
+    <section class="hero">
+      <p class="eyebrow">Welcome to</p>
+      <h1>୨ৎ Matcha Cuisine ୨ৎ</h1>
+      <p class="tagline">matcha • cuisine • bloxburg</p>
+      <p class="established">Est. 08/03/26</p>
+      <div class="hero-decoration" aria-hidden="true">✧ ❀ ✧</div>
+    </section>
+
+    <div class="container">
+      <section class="intro" id="our-story">
+        <p class="section-label">A little about us</p>
+        <h2>Welcome to our little matcha world! 🍵</h2>
+        <p>
+          Matcha Cuisine is a matcha-themed Bloxburg cooking community
+          where you can enjoy affordable food, join fun events, meet
+          new people, and make memories with us! We want our community
+          to be a welcoming place where everyone can have a good time
+          and feel included. 💚
+        </p>
+      </section>
+
+      <section class="offer-section" aria-labelledby="offers-title">
+        <div class="offer-heading">
+          <p class="section-label">The Matcha experience</p>
+          <h2 id="offers-title">୨ৎ What We Offer ୨ৎ</h2>
+          <p>Here's what makes Matcha Cuisine special! 🌱</p>
+        </div>
+
+        <div class="offer-grid">
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🍡</div>
+            <h3>Affordable Bloxburg Food</h3>
+            <p>
+              Craving some Bloxburg food? We've got you!
+              Enjoy our in-game food at budget-friendly prices
+              without having to spend a fortune. ♡
+            </p>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🌿</div>
+            <h3>A Safe & Welcoming Space</h3>
+            <p>
+              We're all about creating a friendly, welcoming
+              environment where you can connect with others,
+              feel included, and just be yourself. Everyone
+              deserves a place where they feel comfortable! ♡
+            </p>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🎉</div>
+            <h3>Fun Events</h3>
+            <p>
+              Bored? There's always room for a little fun!
+              Take part in our community events and activities,
+              spend time with other members, and make some
+              cute memories along the way. ✨
+            </p>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">👩‍🍳</div>
+            <h3>Our Amazing Chef Team</h3>
+            <p>
+              Our chefs are the people who bring the food
+              to life! They're here to prepare and serve your
+              orders and help make your Matcha Cuisine
+              experience extra special. Give our chefs some love! 💚
+            </p>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">🎁</div>
+            <h3>Jade Points & Matchi Claw Machines</h3>
+            <p>
+              Place eligible orders, collect Jade Points,
+              and save up for your favourite Matchi claw machine!
+              See what prize Matchi grabs for you when it's
+              time to play. Good luckkk! 🍵
+            </p>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-icon" aria-hidden="true">💚</div>
+            <h3>A Community to Enjoy</h3>
+            <p>
+              Whether you're here for the food, the events,
+              or just to hang out, there's something to enjoy.
+              We're happy to have you as part of the
+              Matcha Cuisine family! ୨ৎ
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="owners">
+        <h2>୨ৎ Our Owners ୨ৎ</h2>
+        <p>
+          Matcha Cuisine is owned and managed by Ingel, Cait & Kat. 💚
+        </p>
+      </section>
+    </div>
+
+    <section class="closing">
+      <p>Made with love & a little matcha magic 🍵</p>
+      <span>matcha • cuisine • bloxburg</span>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="/js/header.js"></script>
+  <script>
+    fetch("/components/footer.html")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Footer could not be loaded.");
+        }
+        return response.text();
+      })
+      .then(html => {
+        document.querySelector("[data-site-footer]").innerHTML = html;
+      })
+      .catch(error => {
+        console.error("Matcha Cuisine footer:", error);
+      });
+  </script>
+</body>
+</html>
