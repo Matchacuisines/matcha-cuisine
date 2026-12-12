@@ -296,22 +296,6 @@
     <p>Matcha Cuisine · A little cloud of matcha magic.</p>
   </footer>
 
-  <script>
-    const menuButton = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector("#primary-navigation");
-
-    menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      navigation.dataset.open = String(!isOpen);
-    });
-
-    navigation.addEventListener("click", (event) => {
-      if (event.target instanceof HTMLAnchorElement) {
-        menuButton.setAttribute("aria-expanded", "false");
-        navigation.dataset.open = "false";
-      }
-    });
-  </script>
+<script src="/js/header.js" defer></script>
 </body>
 </html>
