@@ -7,6 +7,7 @@
   <meta name="description" content="Welcome to Matcha Cuisine. Explore our menu and discover our matcha-inspired community.">
   <title>Matcha Cuisine</title>
 <link rel="stylesheet" href="/css/header.css">
+<link rel="stylesheet" href="/css/footer.css">
   
   <style>
     :root {
@@ -208,14 +209,6 @@
 
     .welcome-panel p { margin-bottom: 0; color: var(--muted); }
 
-    .site-footer {
-      padding: 1.5rem 1rem;
-      border-top: 1px solid rgba(40, 86, 63, 0.12);
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.875rem;
-    }
-
     @media (min-width: 700px) {
       .menu-toggle { display: none; }
 
@@ -292,10 +285,9 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Matcha Cuisine · A little cloud of matcha magic.</p>
-  </footer>
+<div data-site-footer></div>
 
 <script src="/js/header.js" defer></script>
+<script src="/js/footer.js" defer></script>
 </body>
 </html>
