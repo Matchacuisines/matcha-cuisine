@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3df">
+  <meta name="description" content="View and track your Matcha Cuisine orders.">
+  <title>My Orders | Matcha Cuisine</title>
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
+  <style>
+    :root {
+      --matcha: #718653;
+      --matcha-dark: #405535;
+      --cream: #fffdf7;
+      --soft-green: #edf2e5;
+      --gold: #c6a45b;
+      --text: #30372b;
+      --muted: #707568;
+      --border: #e4e8da;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at top, #f0f5e8 0%, transparent 55%),
+        var(--cream);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--matcha-dark);
+    }
+
+    .orders-main {
+      width: min(100% - 32px, 1050px);
+      margin: 0 auto;
+      padding: 42px 0 72px;
+      min-height: 65vh;
+    }
+
+    .orders-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .orders-heading .eyebrow {
+      color: var(--matcha);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .orders-heading h1 {
+      margin: 8px 0;
+      color: var(--matcha-dark);
+      font-size: clamp(2rem, 7vw, 3rem);
+      line-height: 1.15;
+    }
+
+    .orders-heading p {
+      max-width: 560px;
+      margin: 12px auto 0;
+      color: var(--muted);
+    }
+
+    .orders-notice {
+      margin: 0 auto 24px;
+      padding: 14px 16px;
+      max-width: 760px;
+      border: 1px solid #e7d9ac;
+      border-radius: 14px;
+      background: #fff9e9;
+      color: #62552e;
+      font-size: 0.92rem;
+    }
+
+    .orders-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .orders-toolbar h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--matcha-dark);
+    }
+
+    .orders-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .orders-tab {
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--matcha-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .orders-tab[aria-pressed="true"] {
+      border-color: var(--matcha);
+      background: var(--matcha);
+      color: white;
+    }
+
+    .orders-panel {
+      padding: 28px 20px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(64, 85, 53, 0.06);
+    }
+
+    .orders-icon {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--soft-green);
+      font-size: 1.8rem;
+    }
+
+    .orders-panel h3 {
+      margin: 0 0 8px;
+      color: var(--matcha-dark);
+      font-size: 1.25rem;
+    }
+
+    .orders-panel p {
+      max-width: 480px;
+      margin: 0 auto 18px;
+      color: var(--muted);
+    }
+
+    .orders-button {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--matcha);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .orders-button:hover {
+      background: var(--matcha-dark);
+    }
+
+    .orders-back {
+      display: inline-block;
+      margin-top: 26px;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+
+    .orders-back:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      .orders-main {
+        padding-top: 30px;
+      }
+
+      .orders-toolbar {
+        align-items: flex-start;
+      }
+
+      .orders-tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .orders-tab {
+        width: 100%;
+        text-align: left;
+      }
+
+      .orders-panel {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <main class="orders-main">
+    <header class="orders-heading">
+      <div class="eyebrow">Your Matcha Cuisine account</div>
+      <h1>My Orders 🍵</h1>
+      <p>
+        Keep track of your orders, see their details, and find your
+        Discord ticket when it is available.
+      </p>
+    </header>
+
+    <div class="orders-notice" role="note">
+      <strong>Coming together step by step:</strong>
+      Your private order history will appear here after sign-in and
+      secure database access are connected.
+    </div>
+
+    <section aria-labelledby="orders-section-title">
+      <div class="orders-toolbar">
+        <h2 id="orders-section-title">Your order history</h2>
+      </div>
+
+      <div class="orders-tabs" role="group" aria-label="Filter orders">
+        <button class="orders-tab" type="button"
+          aria-pressed="true" data-filter="active">
+          Active Orders
+        </button>
+
+        <button class="orders-tab" type="button"
+          aria-pressed="false" data-filter="completed">
+          Completed Orders
+        </button>
+
+        <button class="orders-tab" type="button"
+          aria-pressed="false" data-filter="cancelled">
+          Cancelled Orders
+        </button>
+      </div>
+
+      <div class="orders-panel" aria-live="polite">
+        <div class="orders-icon" aria-hidden="true">🍵</div>
+        <h3 id="orders-empty-title">Your order history is getting ready</h3>
+        <p id="orders-empty-message">
+          Once secure sign-in and order retrieval are implemented,
+          your orders and their recorded totals will appear here.
+        </p>
+        <a class="orders-button" href="/menu/">Explore the Menu</a>
+      </div>
+    </section>
+
+    <a class="orders-back" href="/">← Back to Matcha Cuisine home</a>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/footer.js"></script>
+
+  <script>
+    const orderTabs = document.querySelectorAll(".orders-tab");
+    const emptyTitle = document.getElementById("orders-empty-title");
+    const emptyMessage = document.getElementById("orders-empty-message");
+
+    const emptyStates = {
+      active: {
+        title: "No active orders to show yet",
+        message: "Your active orders will appear here once your account and order history are connected."
+      },
+      completed: {
+        title: "Your completed orders will appear here",
+        message: "Completed orders and their recorded prices will be available here after secure order retrieval is implemented."
+      },
+      cancelled: {
+        title: "Your cancelled orders will appear here",
+        message: "Cancelled orders will remain available in your order history when the database connection is implemented."
+      }
+    };
+
+    orderTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+
+        orderTabs.forEach((item) => {
+          item.setAttribute(
+            "aria-pressed",
+            String(item === tab)
+          );
+        });
+
+        emptyTitle.textContent = emptyStates[filter].title;
+        emptyMessage.textContent = emptyStates[filter].message;
+      });
+    });
+  </script>
+</body>
+</html>
