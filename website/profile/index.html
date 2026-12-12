@@ -3,365 +3,1135 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#244c3b">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7ed">
   <title>My Profile | Matcha Cuisine</title>
+  <meta name="description" content="Your personal Matcha Cuisine profile and availability.">
+
   <link rel="stylesheet" href="/css/header.css">
-<link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
   <style>
     :root {
-      --jade: #244c3b;
-      --green: #3e7156;
-      --pale: #edf4e9;
-      --cream: #fffaf0;
-      --gold: #c9a65b;
-      --text: #28392f;
-      --muted: #718075;
-      --border: #dce6d8;
+      --green: #476b50;
+      --deep-green: #294b35;
+      --light-green: #e8efe2;
+      --cream: #faf9f1;
+      --gold: #b99a50;
+      --text: #2d382e;
+      --muted: #788075;
+      --border: #e4e6d9;
+      --white: #ffffff;
+      --shadow: 0 12px 38px rgba(42, 67, 45, .10);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 5%, #edf2e4 0, transparent 35%),
+        radial-gradient(ellipse at 95% 30%, #f4eedc 0, transparent 32%),
+        var(--cream);
       color: var(--text);
-      background: #f5f7ef;
-      font-family: "Trebuchet MS", Arial, sans-serif;
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      line-height: 1.55;
     }
 
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
     a { color: inherit; }
 
-    .hero {
-      padding: 42px 20px 36px;
-      text-align: center;
-      color: var(--cream);
-      background: linear-gradient(145deg, #193d2e, #47785b);
-      border-bottom: 4px solid var(--gold);
+    .page {
+      width: min(100% - 28px, 850px);
+      margin: 34px auto 64px;
     }
 
-    .hero .ornament {
-      color: #f0dba5;
-      letter-spacing: 4px;
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
     }
 
-    .hero h1 {
-      margin: 8px 0;
-      font-family: Georgia, serif;
-      font-size: clamp(2rem, 7vw, 3rem);
+    .page-title {
+      margin: 0;
+      color: var(--deep-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.2;
     }
 
-    .hero p {
-      max-width: 520px;
-      margin: 0 auto;
-      color: #edf3e9;
+    .intro {
+      margin: 9px 0 25px;
+      color: var(--muted);
+      max-width: 570px;
     }
 
-    main {
-      width: min(760px, calc(100% - 28px));
-      margin: 28px auto 48px;
+    .profile-card {
+      overflow: hidden;
+      border: 1px solid rgba(71, 107, 80, .13);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow);
     }
 
-    .notice {
-      margin-bottom: 18px;
-      padding: 13px 15px;
-      border: 1px solid #e6d6a8;
-      border-radius: 14px;
-      background: #fff8e5;
+    .profile-cover {
+      position: relative;
+      height: 145px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 40%, #ffffff70 0 7%, transparent 7.5%),
+        radial-gradient(circle at 72% 25%, #ffffff60 0 10%, transparent 10.5%),
+        linear-gradient(125deg, #dbe8d2, #a8c5a0 52%, #e6d9ad);
+    }
+
+    .cover-decoration {
+      position: absolute;
+      right: 18px;
+      bottom: -29px;
+      color: #ffffff65;
+      font-size: 8rem;
+      transform: rotate(-14deg);
+      user-select: none;
+    }
+
+    .profile-main { padding: 0 25px 27px; }
+
+    .profile-top {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      margin-top: -47px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      flex: 0 0 104px;
+      display: grid;
+      place-items: center;
+      border: 5px solid white;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e8efdc, #c6d9bc);
+      box-shadow: 0 5px 18px #2d382e16;
+      font-size: 2.8rem;
+    }
+
+    .identity {
+      flex: 1;
+      min-width: 150px;
+      padding-bottom: 6px;
+    }
+
+    .display-name {
+      margin: 0;
+      overflow-wrap: anywhere;
+      color: var(--deep-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 4vw, 1.8rem);
+      line-height: 1.25;
+    }
+
+    .handle {
+      margin: 4px 0 0;
+      color: var(--muted);
       font-size: .92rem;
+      overflow-wrap: anywhere;
+    }
+
+    .edit-button {
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 1px solid #d6e0d1;
+      border-radius: 13px;
+      background: var(--light-green);
+      color: var(--deep-green);
+      font-weight: 750;
+      transition: background .2s, transform .2s;
+    }
+
+    .edit-button:hover {
+      background: #dce8d5;
+      transform: translateY(-1px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 24px 0;
+      padding: 15px 5px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat { text-align: center; min-width: 0; }
+
+    .stat-number {
+      display: block;
+      color: var(--deep-green);
+      font-size: 1.15rem;
+      font-weight: 850;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: .77rem;
+    }
+
+    .membership-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      margin-top: 12px;
+      padding: 7px 11px;
+      border: 1px solid #eadfbe;
+      border-radius: 999px;
+      background: #fbf6e6;
+      color: #79642f;
+      font-size: .82rem;
+      font-weight: 750;
+      overflow-wrap: anywhere;
     }
 
     .section {
-      margin-bottom: 20px;
-      padding: 22px;
+      margin-top: 22px;
+      padding: 19px;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      background: white;
-      box-shadow: 0 6px 20px #244c3b0b;
-    }
-
-    .section h2 {
-      margin: 0 0 5px;
-      color: var(--jade);
-      font-family: Georgia, serif;
-      font-size: 1.35rem;
-    }
-
-    .section-intro {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-
-    .field { margin-bottom: 17px; }
-
-    label, .field-label {
-      display: block;
-      margin-bottom: 7px;
-      font-weight: bold;
-      font-size: .94rem;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 11px 12px;
-      border: 1px solid #ccd9cb;
-      border-radius: 11px;
+      border-radius: 19px;
       background: #fffefa;
-      color: var(--text);
-      font: inherit;
     }
 
-    textarea {
-      min-height: 95px;
-      resize: vertical;
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      color: var(--deep-green);
+      font-size: 1.05rem;
+      font-weight: 850;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid #78a889;
-      outline-offset: 2px;
+    .section-icon { font-size: 1.15rem; }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
     }
 
-    .help {
+    .detail-label {
       display: block;
-      margin-top: 5px;
+      margin-bottom: 4px;
       color: var(--muted);
-      font-size: .82rem;
+      font-size: .79rem;
     }
 
-    .choice {
+    .detail-value {
+      overflow-wrap: anywhere;
+      color: var(--text);
+      font-weight: 650;
+      white-space: pre-wrap;
+    }
+
+    .day-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .day-pill {
+      padding: 6px 10px;
+      border: 1px solid #dbe5d5;
+      border-radius: 999px;
+      background: #edf3e8;
+      color: var(--deep-green);
+      font-size: .82rem;
+      font-weight: 750;
+    }
+
+    .empty-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .preference-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      margin: 12px 0;
-      font-weight: normal;
     }
 
-    .choice input {
-      width: 19px;
-      min-height: 19px;
-      margin-top: 4px;
-      accent-color: var(--green);
-      flex: 0 0 auto;
+    .preference-symbol {
+      color: var(--green);
+      font-size: 1.1rem;
     }
 
-    .days {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px 12px;
-    }
-
-    .actions {
+    .profile-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
-    button, .back-link {
+    .secondary-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 11px 18px;
-      border: 0;
-      border-radius: 12px;
-      font: inherit;
-      font-weight: bold;
+      min-height: 42px;
+      padding: 10px 15px;
+      border: 1px solid #d8e2d3;
+      border-radius: 13px;
+      background: #f0f4e9;
+      color: var(--deep-green);
       text-decoration: none;
-      cursor: pointer;
+      font-weight: 750;
     }
 
-    .primary {
-      color: white;
-      background: var(--jade);
+    .notice {
+      margin-top: 18px;
+      padding: 13px 15px;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      background: #fbf6e7;
+      color: #6e603c;
+      font-size: .86rem;
     }
 
-    .secondary {
-      color: var(--jade);
-      border: 1px solid var(--border);
-      background: var(--pale);
+    /* Sliding edit panel */
+
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(25, 40, 28, .48);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s, visibility .25s;
     }
 
-    .status {
-      margin-top: 14px;
-      color: var(--green);
-      font-weight: bold;
+    .sheet-overlay.open {
+      opacity: 1;
+      visibility: visible;
     }
 
-    .footer-note {
-      margin: 22px 0;
-      text-align: center;
+    .edit-sheet {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 520px);
+      height: 100%;
+      height: 100dvh;
+      background: var(--cream);
+      box-shadow: -12px 0 40px #17291b22;
+      transform: translateX(100%);
+      transition: transform .3s ease;
+    }
+
+    .sheet-overlay.open .edit-sheet { transform: translateX(0); }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      background: #fffefa;
+    }
+
+    .sheet-header h2 {
+      margin: 0;
+      color: var(--deep-green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+    }
+
+    .sheet-header p {
+      margin: 4px 0 0;
       color: var(--muted);
-      font-size: .88rem;
+      font-size: .85rem;
     }
 
-    @media (max-width: 440px) {
-      .section { padding: 17px; }
-      .days { grid-template-columns: 1fr; }
-      .actions button, .actions a { width: 100%; }
+    .close-button {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+      color: var(--deep-green);
+      font-size: 1.5rem;
+    }
+
+    .sheet-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px;
+      overscroll-behavior: contain;
+    }
+
+    .form-section {
+      margin-bottom: 23px;
+      padding-bottom: 21px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section:last-child { border-bottom: 0; }
+
+    .form-section h3 {
+      margin: 0 0 14px;
+      color: var(--deep-green);
+      font-size: 1rem;
+    }
+
+    .field { margin-bottom: 15px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label, .field-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: .88rem;
+      font-weight: 750;
+    }
+
+    .field input:not([type="checkbox"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 12px;
+      border: 1px solid #d9dfd2;
+      border-radius: 12px;
+      outline: none;
+      background: white;
+      color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px #789b702b;
+    }
+
+    .field-help {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .79rem;
+    }
+
+    .readonly-field {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f0f1e8;
+      color: #606b5f;
+      overflow-wrap: anywhere;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .day-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 43px;
+      padding: 9px 10px;
+      border: 1px solid #dfe4d8;
+      border-radius: 11px;
+      background: white;
+      font-size: .87rem;
+    }
+
+    .day-option input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+    }
+
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--green);
+    }
+
+    .check-row strong { display: block; font-size: .88rem; }
+    .check-row span { display: block; color: var(--muted); font-size: .8rem; }
+
+    .sheet-footer {
+      display: flex;
+      gap: 10px;
+      padding: 16px 22px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: #fffefa;
+    }
+
+    .sheet-footer button {
+      flex: 1;
+      min-height: 47px;
+      padding: 11px 15px;
+      border-radius: 13px;
+      font-weight: 800;
+    }
+
+    .cancel-button {
+      border: 1px solid #d9dfd2;
+      background: white;
+      color: var(--deep-green);
+    }
+
+    .save-button {
+      border: 1px solid var(--deep-green);
+      background: var(--deep-green);
+      color: white;
+    }
+
+    .save-button:hover { background: var(--green); }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 1200;
+      max-width: calc(100% - 32px);
+      padding: 13px 17px;
+      border-radius: 13px;
+      background: var(--deep-green);
+      color: white;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .2s, transform .2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.sheet-open { overflow: hidden; }
+
+    @media (max-width: 560px) {
+      .page { margin-top: 22px; }
+      .profile-cover { height: 120px; }
+      .profile-main { padding: 0 16px 20px; }
+      .profile-top { gap: 11px; }
+      .avatar {
+        width: 85px;
+        height: 85px;
+        flex-basis: 85px;
+        font-size: 2.3rem;
+      }
+      .identity { min-width: 125px; }
+      .edit-button { width: 100%; }
+      .details-grid { grid-template-columns: 1fr; gap: 13px; }
+      .section { padding: 15px; }
+      .stats { margin: 19px 0; }
+      .sheet-header, .sheet-content { padding-left: 17px; padding-right: 17px; }
+      .sheet-footer { padding-left: 17px; padding-right: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <div data-site-header></div>
 
-  <header class="hero">
-    <div class="ornament">୨୧ ── ♡ ── ୨୧</div>
-    <h1>My Profile 🍵</h1>
-    <p>Your little corner of Matcha Cuisine. Keep your details and preferences together.</p>
-  </header>
+  <main class="page">
+    <p class="eyebrow">Your little corner of Matcha</p>
+    <h1 class="page-title">My Profile 🍵</h1>
+    <p class="intro">
+      A little space for your details, your schedule, and your Matcha Cuisine journey.
+    </p>
 
-  <main>
-    <div class="notice">
-      <strong>♡ Please note:</strong> This is the first version of your profile form.
-      Your changes are not saved to an account or database yet. Discord sign-in
-      and Supabase saving will be connected in a later step.
-    </div>
-
-    <form id="profile-form">
-      <section class="section">
-        <h2>୨୧ Discord account</h2>
-        <p class="section-intro">
-          Your connected Discord identity will appear here after sign-in is implemented.
-        </p>
-
-        <div class="field">
-          <label for="discord-name">Discord username</label>
-          <input id="discord-name" type="text"
-            placeholder="Connect Discord to display your username"
-            disabled>
-          <span class="help">Your Discord identity will be verified securely.</span>
-        </div>
-
-        <div class="field">
-          <label for="membership">Verified membership</label>
-          <input id="membership" type="text"
-            placeholder="Your verified role will appear here"
-            disabled>
-          <span class="help">Membership perks will be based on your verified Discord role.</span>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>♡ Your details</h2>
-        <p class="section-intro">
-          Choose how you would like your profile details to be displayed.
-        </p>
-
-        <div class="field">
-          <label for="display-name">Preferred display name</label>
-          <input id="display-name" name="displayName" type="text"
-            maxlength="60" placeholder="What should we call you?">
-        </div>
-
-        <div class="field">
-          <label for="roblox-name">Roblox username</label>
-          <input id="roblox-name" name="robloxUsername" type="text"
-            maxlength="40" placeholder="Enter your Roblox username">
-          <span class="help">
-            This is self-reported and does not verify ownership of a Roblox account.
-          </span>
-        </div>
-
-        <div class="field">
-          <label for="timezone">Timezone</label>
-          <select id="timezone" name="timezone">
-            <option value="">Choose your timezone</option>
-            <option value="America/St_Vincent">Atlantic / St. Vincent</option>
-            <option value="America/St_Lucia">Atlantic / St. Lucia</option>
-            <option value="America/New_York">Eastern Time</option>
-            <option value="America/Chicago">Central Time</option>
-            <option value="America/Denver">Mountain Time</option>
-            <option value="America/Los_Angeles">Pacific Time</option>
-            <option value="Europe/London">United Kingdom</option>
-            <option value="Europe/Paris">Central Europe</option>
-            <option value="Asia/Kolkata">India</option>
-            <option value="Asia/Singapore">Singapore</option>
-            <option value="Australia/Sydney">Eastern Australia</option>
-            <option value="UTC">UTC</option>
-          </select>
-          <span class="help">Choose the timezone you normally use.</span>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>🌿 Availability</h2>
-        <p class="section-intro">
-          Let the team know when you are generally available.
-        </p>
-
-        <span class="field-label">Available days</span>
-        <div class="days">
-          <label class="choice"><input type="checkbox" name="days" value="Monday"> Monday</label>
-          <label class="choice"><input type="checkbox" name="days" value="Tuesday"> Tuesday</label>
-          <label class="choice"><input type="checkbox" name="days" value="Wednesday"> Wednesday</label>
-          <label class="choice"><input type="checkbox" name="days" value="Thursday"> Thursday</label>
-          <label class="choice"><input type="checkbox" name="days" value="Friday"> Friday</label>
-          <label class="choice"><input type="checkbox" name="days" value="Saturday"> Saturday</label>
-          <label class="choice"><input type="checkbox" name="days" value="Sunday"> Sunday</label>
-        </div>
-
-        <div class="field" style="margin-top:18px">
-          <label for="available-times">Available times</label>
-          <input id="available-times" name="availableTimes" type="text"
-            maxlength="160" placeholder="e.g. 4 PM–8 PM">
-        </div>
-
-        <div class="field">
-          <label for="availability-notes">Availability notes</label>
-          <textarea id="availability-notes" name="availabilityNotes"
-            maxlength="500" placeholder="Anything else you would like the team to know?"></textarea>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>✧ Order history preferences</h2>
-        <p class="section-intro">
-          Choose how completed orders should appear in your normal order history.
-        </p>
-
-        <label class="choice">
-          <input id="hide-completed" name="hideCompleted" type="checkbox">
-          Hide completed orders from my normal order list.
-        </label>
-        <span class="help">
-          This preference will not delete orders. Cancelled orders will remain visible.
-        </span>
-      </section>
-
-      <div class="actions">
-        <button class="primary" type="submit">Preview my details ♡</button>
-        <button class="secondary" type="reset">Reset form</button>
-        <a class="back-link secondary" href="/orders/">My Orders</a>
+    <article class="profile-card">
+      <div class="profile-cover" aria-hidden="true">
+        <span class="cover-decoration">❀</span>
       </div>
 
-      <p id="form-status" class="status" role="status" aria-live="polite"></p>
-    </form>
+      <div class="profile-main">
+        <div class="profile-top">
+          <div class="avatar" aria-label="Profile avatar placeholder">🍵</div>
 
-    <p class="footer-note">─── ♡ ───<br>
-      Your Matcha Cuisine profile, made with care. 🍃
-    </p>
+          <div class="identity">
+            <h2 class="display-name" id="displayName">Matcha Member</h2>
+            <p class="handle" id="discordHandle">Discord account not connected</p>
+            <span class="membership-chip" id="membershipChip">
+              ✧ Membership not verified
+            </span>
+          </div>
+
+          <button class="edit-button" id="openEditor" type="button">
+            ✎ Edit Profile
+          </button>
+        </div>
+
+        <div class="stats" aria-label="Profile overview">
+          <div class="stat">
+            <span class="stat-number">—</span>
+            <span class="stat-label">Orders</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">—</span>
+            <span class="stat-label">Favorites</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="dayCount">0</span>
+            <span class="stat-label">Available days</span>
+          </div>
+        </div>
+
+        <section class="section">
+          <h3 class="section-heading">
+            <span class="section-icon">🌿</span> About me
+          </h3>
+          <div class="details-grid">
+            <div>
+              <span class="detail-label">Preferred name</span>
+              <div class="detail-value" id="viewPreferredName">Not set</div>
+            </div>
+            <div>
+              <span class="detail-label">Roblox username</span>
+              <div class="detail-value" id="viewRoblox">Not set</div>
+            </div>
+            <div>
+              <span class="detail-label">Timezone</span>
+              <div class="detail-value" id="viewTimezone">Not set</div>
+            </div>
+            <div>
+              <span class="detail-label">Discord membership</span>
+              <div class="detail-value" id="viewMembership">Not connected</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-heading">
+            <span class="section-icon">🗓️</span> My availability
+          </h3>
+
+          <div class="field">
+            <span class="detail-label">Days</span>
+            <div class="day-list" id="viewDays">
+              <p class="empty-text">Add your available days in Edit Profile.</p>
+            </div>
+          </div>
+
+          <div class="details-grid" style="margin-top:16px">
+            <div>
+              <span class="detail-label">Available from</span>
+              <div class="detail-value" id="viewStartTime">Not set</div>
+            </div>
+            <div>
+              <span class="detail-label">Available until</span>
+              <div class="detail-value" id="viewEndTime">Not set</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <span class="detail-label">Availability notes</span>
+            <div class="detail-value" id="viewNotes">No notes added.</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-heading">
+            <span class="section-icon">🍡</span> Order preferences
+          </h3>
+          <div class="preference-row">
+            <span class="preference-symbol" id="visibilitySymbol">♡</span>
+            <div>
+              <div class="detail-value" id="viewVisibility">
+                Completed orders appear in your normal order history.
+              </div>
+              <p class="empty-text" style="margin-top:5px">
+                Cancelled orders remain visible in your history.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="profile-actions">
+          <a class="secondary-link" href="/orders/">♡ View My Orders</a>
+          <a class="secondary-link" href="/menu/">🍵 Explore Menu</a>
+        </div>
+
+        <div class="notice">
+          <strong>Preview mode:</strong> Profile edits are saved only in this
+          browser on this device. Discord sign-in, verified membership,
+          live order statistics, and Supabase account saving are not connected yet.
+        </div>
+      </div>
+    </article>
   </main>
+
+  <div
+    class="sheet-overlay"
+    id="sheetOverlay"
+    aria-hidden="true"
+  >
+    <section
+      class="edit-sheet"
+      id="editSheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="editTitle"
+      tabindex="-1"
+    >
+      <header class="sheet-header">
+        <div>
+          <h2 id="editTitle">Edit Profile ✿</h2>
+          <p>Make your little corner feel like you.</p>
+        </div>
+        <button
+          class="close-button"
+          id="closeEditor"
+          type="button"
+          aria-label="Close Edit Profile"
+        >×</button>
+      </header>
+
+      <form id="profileForm" class="sheet-content">
+        <section class="form-section">
+          <h3>Account details</h3>
+
+          <div class="field">
+            <span class="field-label">Discord username</span>
+            <div class="readonly-field" id="editDiscord">
+              Not connected yet
+            </div>
+            <p class="field-help">
+              This will come from Discord sign-in and cannot be edited here.
+            </p>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Verified membership</span>
+            <div class="readonly-field" id="editMembership">
+              Not verified yet
+            </div>
+            <p class="field-help">
+              Membership perks must come from verified Discord roles.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="preferredName">Preferred display name</label>
+            <input
+              id="preferredName"
+              name="preferredName"
+              type="text"
+              maxlength="50"
+              placeholder="What should we call you?"
+              autocomplete="nickname"
+            >
+          </div>
+
+          <div class="field">
+            <label for="robloxUsername">Roblox username</label>
+            <input
+              id="robloxUsername"
+              name="robloxUsername"
+              type="text"
+              maxlength="50"
+              placeholder="Enter your Roblox username"
+              autocomplete="off"
+            >
+            <p class="field-help">
+              This is self-reported and does not verify Roblox account ownership.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="timezone">Timezone</label>
+            <select id="timezone" name="timezone">
+              <option value="">Choose your timezone</option>
+              <option value="America/St_Vincent">America/St_Vincent (UTC−4)</option>
+              <option value="America/St_Lucia">America/St_Lucia (UTC−4)</option>
+              <option value="America/New_York">America/New_York</option>
+              <option value="America/Chicago">America/Chicago</option>
+              <option value="America/Denver">America/Denver</option>
+              <option value="America/Los_Angeles">America/Los_Angeles</option>
+              <option value="America/Toronto">America/Toronto</option>
+              <option value="America/Jamaica">America/Jamaica</option>
+              <option value="Europe/London">Europe/London</option>
+              <option value="Europe/Paris">Europe/Paris</option>
+              <option value="Europe/Berlin">Europe/Berlin</option>
+              <option value="Asia/Dubai">Asia/Dubai</option>
+              <option value="Asia/Kolkata">Asia/Kolkata</option>
+              <option value="Asia/Singapore">Asia/Singapore</option>
+              <option value="Asia/Tokyo">Asia/Tokyo</option>
+              <option value="Australia/Sydney">Australia/Sydney</option>
+              <option value="Pacific/Auckland">Pacific/Auckland</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>Weekly availability</h3>
+
+          <div class="field">
+            <span class="field-label">Which days are you available?</span>
+            <div class="days-grid">
+              <label class="day-option"><input type="checkbox" name="days" value="Monday"> Monday</label>
+              <label class="day-option"><input type="checkbox" name="days" value="Tuesday"> Tuesday</label>
+              <label class="day-option"><input type="checkbox" name="days" value="Wednesday"> Wednesday</label>
+              <label class="day-option"><input type="checkbox" name="days" value="Thursday"> Thursday</label>
+              <label class="day-option"><input type="checkbox" name="days" value="Friday"> Friday</label>
+              <label class="day-option"><input type="checkbox" name="days" value="Saturday"> Saturday</label>
+              <label class="day-option"><input type="checkbox" name="days" value="Sunday"> Sunday</label>
+            </div>
+          </div>
+
+          <div class="time-grid">
+            <div class="field">
+              <label for="startTime">Available from</label>
+              <input id="startTime" name="startTime" type="time">
+            </div>
+            <div class="field">
+              <label for="endTime">Available until</label>
+              <input id="endTime" name="endTime" type="time">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="availabilityNotes">Availability notes</label>
+            <textarea
+              id="availabilityNotes"
+              name="availabilityNotes"
+              maxlength="500"
+              placeholder="Anything staff should know about your schedule?"
+            ></textarea>
+          </div>
+
+          <p class="field-help">
+            These are recurring weekly times, not a specific appointment.
+            A Discord-formatted timestamp needs a specific date and time;
+            it will be handled when scheduling is connected.
+          </p>
+        </section>
+
+        <section class="form-section">
+          <h3>Order preferences</h3>
+          <label class="check-row" for="hideCompleted">
+            <input id="hideCompleted" name="hideCompleted" type="checkbox">
+            <span>
+              <strong>Hide completed orders from my normal view</strong>
+              <span>This preference is saved in this browser for now. Cancelled orders stay visible.</span>
+            </span>
+          </label>
+        </section>
+      </form>
+
+      <footer class="sheet-footer">
+        <button class="cancel-button" id="cancelEditor" type="button">
+          Cancel
+        </button>
+        <button class="save-button" id="saveProfile" type="submit" form="profileForm">
+          Save Changes
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div data-site-footer></div>
 
   <script src="/js/header.js"></script>
-  <script src="/js/footer.js"></script>
+
   <script>
-    const profileForm = document.getElementById("profile-form");
-    const formStatus = document.getElementById("form-status");
+    (() => {
+      "use strict";
 
-    profileForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      formStatus.textContent =
-        "Preview only ♡ Your details have not been saved. Account saving will be connected later.";
-    });
+      const STORAGE_KEY = "matchaCuisineProfilePreviewV1";
+      const daysOfWeek = [
+        "Monday", "Tuesday", "Wednesday", "Thursday",
+        "Friday", "Saturday", "Sunday"
+      ];
 
-    profileForm.addEventListener("reset", function () {
-      formStatus.textContent = "";
-    });
+      const $ = (id) => document.getElementById(id);
+      const overlay = $("sheetOverlay");
+      const sheet = $("editSheet");
+      const form = $("profileForm");
+      const toast = $("toast");
+      let previousFocus = null;
+      let toastTimer = null;
+
+      const defaultProfile = {
+        preferredName: "",
+        robloxUsername: "",
+        timezone: "",
+        days: [],
+        startTime: "",
+        endTime: "",
+        availabilityNotes: "",
+        hideCompleted: false
+      };
+
+      function loadProfile() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return { ...defaultProfile };
+
+          const parsed = JSON.parse(saved);
+          return {
+            ...defaultProfile,
+            ...parsed,
+            days: Array.isArray(parsed.days)
+              ? parsed.days.filter(day => daysOfWeek.includes(day))
+              : []
+          };
+        } catch (error) {
+          console.warn("Could not load the local profile preview.", error);
+          return { ...defaultProfile };
+        }
+      }
+
+      let profile = loadProfile();
+
+      function formatTime(value) {
+        if (!value || !/^\d{2}:\d{2}$/.test(value)) return "Not set";
+
+        const [hours, minutes] = value.split(":").map(Number);
+        const date = new Date();
+        date.setHours(hours, minutes, 0, 0);
+
+        return new Intl.DateTimeFormat(undefined, {
+          hour: "numeric",
+          minute: "2-digit"
+        }).format(date);
+      }
+
+      function displayText(value, fallback = "Not set") {
+        return typeof value === "string" && value.trim()
+          ? value.trim()
+          : fallback;
+      }
+
+      function renderProfile() {
+        const preferred = displayText(profile.preferredName, "Matcha Member");
+        $("displayName").textContent = preferred;
+        $("viewPreferredName").textContent =
+          displayText(profile.preferredName);
+        $("viewRoblox").textContent =
+          displayText(profile.robloxUsername);
+        $("viewTimezone").textContent =
+          displayText(profile.timezone);
+        $("viewStartTime").textContent = formatTime(profile.startTime);
+        $("viewEndTime").textContent = formatTime(profile.endTime);
+        $("viewNotes").textContent =
+          displayText(profile.availabilityNotes, "No notes added.");
+
+        $("dayCount").textContent = String(profile.days.length);
+        $("viewDays").replaceChildren();
+
+        if (!profile.days.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty-text";
+          empty.textContent = "Add your available days in Edit Profile.";
+          $("viewDays").appendChild(empty);
+        } else {
+          daysOfWeek
+            .filter(day => profile.days.includes(day))
+            .forEach(day => {
+              const pill = document.createElement("span");
+              pill.className = "day-pill";
+              pill.textContent = day;
+              $("viewDays").appendChild(pill);
+            });
+        }
+
+        $("viewVisibility").textContent = profile.hideCompleted
+          ? "Completed orders are hidden from your normal order-history view."
+          : "Completed orders appear in your normal order history.";
+
+        $("visibilitySymbol").textContent =
+          profile.hideCompleted ? "◉" : "♡";
+      }
+
+      function fillForm() {
+        $("preferredName").value = profile.preferredName;
+        $("robloxUsername").value = profile.robloxUsername;
+        $("timezone").value = profile.timezone;
+        $("startTime").value = profile.startTime;
+        $("endTime").value = profile.endTime;
+        $("availabilityNotes").value = profile.availabilityNotes;
+        $("hideCompleted").checked = profile.hideCompleted;
+
+        form.querySelectorAll('input[name="days"]').forEach(input => {
+          input.checked = profile.days.includes(input.value);
+        });
+      }
+
+      function openEditor() {
+        previousFocus = document.activeElement;
+        fillForm();
+
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("sheet-open");
+
+        window.setTimeout(() => $("preferredName").focus(), 80);
+      }
+
+      function closeEditor() {
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("sheet-open");
+
+        if (previousFocus && typeof previousFocus.focus === "function") {
+          previousFocus.focus();
+        }
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      $("openEditor").addEventListener("click", openEditor);
+      $("closeEditor").addEventListener("click", closeEditor);
+      $("cancelEditor").addEventListener("click", closeEditor);
+
+      overlay.addEventListener("click", event => {
+        if (event.target === overlay) closeEditor();
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && overlay.classList.contains("open")) {
+          closeEditor();
+        }
+
+        if (event.key === "Tab" && overlay.classList.contains("open")) {
+          const focusable = sheet.querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
+          );
+
+          if (!focusable.length) return;
+
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const startTime = $("startTime").value;
+        const endTime = $("endTime").value;
+
+        if (startTime && endTime && startTime === endTime) {
+          showToast("Choose different start and end times.");
+          $("endTime").focus();
+          return;
+        }
+
+        const days = Array.from(
+          form.querySelectorAll('input[name="days"]:checked')
+        ).map(input => input.value);
+
+        const updatedProfile = {
+          preferredName: $("preferredName").value.trim(),
+          robloxUsername: $("robloxUsername").value.trim(),
+          timezone: $("timezone").value,
+          days,
+          startTime,
+          endTime,
+          availabilityNotes: $("availabilityNotes").value.trim(),
+          hideCompleted: $("hideCompleted").checked
+        };
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedProfile));
+          profile = updatedProfile;
+          renderProfile();
+          closeEditor();
+          showToast("Profile preview saved on this device 🍵");
+        } catch (error) {
+          console.error("Could not save the local profile preview.", error);
+          showToast("Could not save. Check your browser storage settings.");
+        }
+      });
+
+      renderProfile();
+
+      // Load the shared footer if a footer component exists.
+      fetch("/components/footer.html")
+        .then(response => {
+          if (!response.ok) throw new Error("Footer component not available.");
+          return response.text();
+        })
+        .then(html => {
+          const container = document.querySelector("[data-site-footer]");
+          if (container) container.innerHTML = html;
+        })
+        .catch(() => {
+          // The profile remains usable if the shared footer is unavailable.
+        });
+    })();
   </script>
 </body>
 </html>
