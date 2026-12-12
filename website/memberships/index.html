@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="description" content="Explore Matcha Cuisine memberships and their approved benefits.">
+  <title>Memberships | Matcha Cuisine</title>
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
+  <style>
+    :root {
+      --matcha: #B8D5A0;
+      --cream: #FFFDF7;
+      --linen: #F5F3EE;
+      --jade: #28563F;
+      --gold: #D6B76A;
+      --text: #28352B;
+      --muted: #526257;
+      --border: rgba(40, 86, 63, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 5%, rgba(184, 213, 160, 0.3), transparent 36%),
+        var(--cream);
+      color: var(--text);
+      font-family: "Nunito", "Avenir Next", Avenir, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--jade);
+    }
+
+    .membership-hero {
+      padding: clamp(3.5rem, 10vw, 6rem) 1.25rem 3rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 85% 10%, rgba(214, 183, 106, 0.17), transparent 32%),
+        linear-gradient(180deg, var(--cream), #F3F7ED);
+    }
+
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--jade);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--jade);
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.25;
+    }
+
+    h1 {
+      margin: 0.6rem 0 1rem;
+      font-size: clamp(2.2rem, 7vw, 3.5rem);
+    }
+
+    .membership-hero p {
+      max-width: 590px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .membership-main {
+      width: min(100% - 2rem, 1100px);
+      margin: 0 auto;
+      padding: 2.5rem 0 5rem;
+    }
+
+    .section-intro {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+
+    .section-intro h2 {
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+    }
+
+    .section-intro p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .membership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .membership-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 0.6rem 1.8rem rgba(40, 86, 63, 0.05);
+    }
+
+    .membership-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, #FFFDF7, #F8F4E5);
+    }
+
+    .tier-symbol {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 0.8rem;
+      border-radius: 15px;
+      background: #EDF3E6;
+      font-size: 1.5rem;
+    }
+
+    .membership-card h3 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .tier-subtitle {
+      margin: 0.35rem 0 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .discount {
+      margin: 0 0 0.8rem;
+      color: var(--jade);
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .discount small {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .benefit-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .benefit-list li + li {
+      margin-top: 0.45rem;
+    }
+
+    .tier-note {
+      margin-top: auto;
+      padding-top: 1rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .info-panel {
+      margin-top: 2rem;
+      padding: clamp(1.2rem, 4vw, 2rem);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background: var(--linen);
+    }
+
+    .info-panel h2 {
+      margin-top: 0;
+      font-size: 1.65rem;
+    }
+
+    .info-panel p {
+      color: var(--muted);
+    }
+
+    .info-panel ul {
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .info-panel li + li {
+      margin-top: 0.5rem;
+    }
+
+    .membership-cta {
+      margin-top: 2rem;
+      padding: 2rem 1.25rem;
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, #EDF3E6, #FFF8E7);
+      text-align: center;
+    }
+
+    .membership-cta h2 {
+      margin-top: 0;
+    }
+
+    .membership-cta p {
+      max-width: 580px;
+      margin: 0 auto 1.2rem;
+      color: var(--muted);
+    }
+
+    .membership-button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.2rem;
+      border: 1px solid var(--jade);
+      border-radius: 0.85rem;
+      background: var(--jade);
+      color: white;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .membership-button:hover {
+      background: #1E4431;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main>
+    <section class="membership-hero">
+      <div class="hero-inner">
+        <div class="eyebrow">A little extra matcha magic</div>
+        <h1>Find Your Matcha Membership 🍵</h1>
+        <p>
+          Discover the membership tiers available in our community
+          and learn how verified membership perks work when ordering.
+        </p>
+      </div>
+    </section>
+
+    <div class="membership-main">
+      <section aria-labelledby="tiers-title">
+        <div class="section-intro">
+          <h2 id="tiers-title">Explore the Memberships</h2>
+          <p>
+            Discounts apply only to eligible nonseasonal orders.
+            Seasonal foods are excluded, and discounts do not stack.
+          </p>
+        </div>
+
+        <div class="membership-grid">
+          <article class="membership-card">
+            <div class="tier-symbol" aria-hidden="true">💚</div>
+            <h3>Emerald Elite</h3>
+            <p class="tier-subtitle">A community membership tier</p>
+            <p class="discount">0% <small>discount</small></p>
+            <ul class="benefit-list">
+              <li>No membership discount on orders.</li>
+              <li>Up to 60 nonseasonal item units per order.</li>
+              <li>Up to 2 active nonseasonal orders and 1 active seasonal order.</li>
+            </ul>
+            <p class="tier-note">Perks depend on your verified Discord role.</p>
+          </article>
+
+          <article class="membership-card">
+            <div class="tier-symbol" aria-hidden="true">🌿</div>
+            <h3>Treasured Jade</h3>
+            <p class="tier-subtitle">A little savings on eligible orders</p>
+            <p class="discount">5% <small>off eligible nonseasonal orders</small></p>
+            <ul class="benefit-list">
+              <li>5% discount on eligible nonseasonal orders.</li>
+              <li>Up to 120 nonseasonal item units per order.</li>
+              <li>Up to 2 active nonseasonal orders and 1 active seasonal order.</li>
+            </ul>
+            <p class="tier-note">Seasonal foods are excluded from the discount.</p>
+          </article>
+
+          <article class="membership-card featured">
+            <div class="tier-symbol" aria-hidden="true">💎</div>
+            <h3>Jade Diva</h3>
+            <p class="tier-subtitle">More savings on eligible orders</p>
+            <p class="discount">10% <small>off eligible nonseasonal orders</small></p>
+            <ul class="benefit-list">
+              <li>10% discount on eligible nonseasonal orders.</li>
+              <li>Up to 180 nonseasonal item units per order.</li>
+              <li>Up to 2 active nonseasonal orders and 1 active seasonal order.</li>
+            </ul>
+            <p class="tier-note">Seasonal foods are excluded from the discount.</p>
+          </article>
+
+          <article class="membership-card">
+            <div class="tier-symbol" aria-hidden="true">👑</div>
+            <h3>Matcha Royalty / Boosters</h3>
+            <p class="tier-subtitle">Boosting and membership perks</p>
+            <p class="discount">15% <small>off eligible nonseasonal orders</small></p>
+            <ul class="benefit-list">
+              <li>15% discount on eligible nonseasonal orders.</li>
+              <li>Up to 120 nonseasonal item units per order.</li>
+              <li>Up to 3 active nonseasonal orders and 2 active seasonal orders.</li>
+              <li>Seasonal quantities must follow the approved ordering rules.</li>
+            </ul>
+            <p class="tier-note">Boosting perks apply while the required booster status is verified.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="info-panel" aria-labelledby="discount-rules-title">
+        <h2 id="discount-rules-title">How Order Discounts Work</h2>
+        <ul>
+          <li>Discounts apply only to eligible nonseasonal foods.</li>
+          <li>Seasonal foods do not receive membership discounts.</li>
+          <li>Discounts do not stack. Only the single highest eligible discount applies.</li>
+          <li>Your current Discord role is used to verify your membership perks.</li>
+          <li>Prices and order limits are checked again when you submit an order.</li>
+        </ul>
+      </section>
+
+      <section class="info-panel" aria-labelledby="verification-title">
+        <h2 id="verification-title">Membership Verification</h2>
+        <p>
+          Membership benefits on the website will be based on your
+          verified Discord server role. A sign-in alone does not
+          guarantee a membership discount.
+        </p>
+        <p>
+          Membership purchases and renewals continue through the
+          existing Discord process. Contact the community team through
+          its approved support channel for membership questions.
+        </p>
+      </section>
+
+      <section class="membership-cta" aria-labelledby="membership-cta-title">
+        <h2 id="membership-cta-title">Ready to Explore the Menu?</h2>
+        <p>
+          Browse the available foods. Your eligible discounts and
+          order limits will be checked when ordering is connected.
+        </p>
+        <a class="membership-button" href="/menu/">Explore the Menu</a>
+      </section>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+</body>
+</html>
