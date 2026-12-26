@@ -104,43 +104,42 @@ export default function HomePage() {
           </span>
         </div>
 
-
-<FoodCard
 <div className="featured-scroll">
-  name="Fluffy Pancakes"
-  category="BREAKFAST"
-  description="A cosy classic worth coming back for."
-  emoji="🥞"
-  rank="01"
-  visualClass="food-pancakes"
-/>
+  <FoodCard
+    name="Fluffy Pancakes"
+    category="BREAKFAST"
+    description="A cosy classic worth coming back for."
+    emoji="🥞"
+    rank="01"
+    visualClass="food-pancakes"
+  />
 
-<FoodCard
-  name="Strawberry Cake"
-  category="SWEET TREATS"
-  description="A little sweetness for your day."
-  emoji="🍰"
-  rank="02"
-  visualClass="food-cake"
-/>
+  <FoodCard
+    name="Strawberry Cake"
+    category="SWEET TREATS"
+    description="A little sweetness for your day."
+    emoji="🍰"
+    rank="02"
+    visualClass="food-cake"
+  />
 
-<FoodCard
-  name="Classic Burger"
-  category="MAINS"
-  description="A favourite for your next Bloxburg meal."
-  emoji="🍔"
-  rank="03"
-  visualClass="food-burger"
-/>
+  <FoodCard
+    name="Classic Burger"
+    category="MAINS"
+    description="A favourite for your next Bloxburg meal."
+    emoji="🍔"
+    rank="03"
+    visualClass="food-burger"
+  />
 
-<FoodCard
-  name="Chocolate Cookies"
-  category="SWEET TREATS"
-  description="Small treats, big cosy energy."
-  emoji="🍪"
-  rank="04"
-  visualClass="food-cookies"
-/>
+  <FoodCard
+    name="Chocolate Cookies"
+    category="SWEET TREATS"
+    description="Small treats, big cosy energy."
+    emoji="🍪"
+    rank="04"
+    visualClass="food-cookies"
+  />
 </div>
 
         <div className="featured-scroll-note">
