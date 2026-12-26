@@ -201,10 +201,6 @@ export default function HomePage() {
             has waiting for you.
           </p>
 
-          <Link href="/menu" className="button-primary invitation-button">
-            Browse our menu
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
         </div>
 
         <div className="invitation-stamp" aria-hidden="true">
