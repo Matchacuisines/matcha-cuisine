@@ -177,39 +177,77 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="menu-invitation">
-        <div className="invitation-decoration invitation-decoration-one">
-          ✧
-        </div>
-        <div className="invitation-decoration invitation-decoration-two">
-          ✿
-        </div>
-
-        <div className="invitation-content">
-          <span className="section-kicker invitation-kicker">
-            A LITTLE SOMETHING DELICIOUS
-          </span>
-
-          <h2>
-            Shall we find
-            <br />
-            your <em>favorite?</em>
-          </h2>
-
-          <p>
-            Take a peek at our menu and discover what Matcha Cuisine
-            has waiting for you.
-          </p>
-
-        </div>
-
-        <div className="invitation-stamp" aria-hidden="true">
-          <div className="stamp-inner">
-            <Leaf size={29} strokeWidth={1.3} />
-            <span>made with</span>
-            <strong>love</strong>
-            <span>& matcha</span>
+      <section className="featured-section">
+        <div className="featured-heading">
+          <div>
+            <span className="section-kicker">
+              <span>✳</span> THE COMMUNITY'S FAVOURITES
+            </span>
+            <h2>
+              This week's <em>most ordered.</em>
+            </h2>
+            <p>A little look at the foods everyone is loving.</p>
           </div>
+
+          <span className="featured-week-label">
+            <span className="featured-status-dot" />
+            Weekly favourites
+          </span>
+        </div>
+
+        <div className="featured-scroll">
+          <article className="featured-food-card">
+            <div className="featured-food-visual food-pancakes">
+              🥞
+              <span className="food-rank">01</span>
+            </div>
+            <div className="featured-food-info">
+              <span className="food-category">BREAKFAST</span>
+              <h3>Fluffy Pancakes</h3>
+              <p>A cosy classic worth coming back for.</p>
+            </div>
+          </article>
+
+          <article className="featured-food-card">
+            <div className="featured-food-visual food-cake">
+              🍰
+              <span className="food-rank">02</span>
+            </div>
+            <div className="featured-food-info">
+              <span className="food-category">SWEET TREATS</span>
+              <h3>Strawberry Cake</h3>
+              <p>A little sweetness for your day.</p>
+            </div>
+          </article>
+
+          <article className="featured-food-card">
+            <div className="featured-food-visual food-burger">
+              🍔
+              <span className="food-rank">03</span>
+            </div>
+            <div className="featured-food-info">
+              <span className="food-category">MAINS</span>
+              <h3>Classic Burger</h3>
+              <p>A favourite for your next Bloxburg meal.</p>
+            </div>
+          </article>
+
+          <article className="featured-food-card">
+            <div className="featured-food-visual food-cookies">
+              🍪
+              <span className="food-rank">04</span>
+            </div>
+            <div className="featured-food-info">
+              <span className="food-category">SWEET TREATS</span>
+              <h3>Chocolate Cookies</h3>
+              <p>Small treats, big cosy energy.</p>
+            </div>
+          </article>
+        </div>
+
+        <div className="featured-scroll-note">
+          <span>SWIPE TO DISCOVER</span>
+          <span aria-hidden="true">⟶</span>
         </div>
       </section>
 
