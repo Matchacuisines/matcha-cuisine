@@ -155,7 +155,7 @@ button:focus-visible {
 }
 
 .brand-name {
-  font-family: "Playfair Display", Georgia, serif;
+font-family: var(--font-heading);
   font-size: clamp(17px, 1.7vw, 22px);
   font-weight: 600;
   letter-spacing: -0.045em;
