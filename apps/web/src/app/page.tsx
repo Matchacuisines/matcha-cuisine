@@ -1,4 +1,3 @@
-
 import { ArrowDownRight, Leaf } from "lucide-react";
 
 export default function HomePage() {
@@ -168,50 +167,88 @@ export default function HomePage() {
         </div>
       </section>
 
+
       <section className="welcome-section">
-        <div className="welcome-heading">
-          <span className="section-kicker">
-            <span>✳</span> WELCOME TO MATCHA CUISINE
-          </span>
-          <h2>
-            Made with love,
-            <br />
-            <em>served with a smile.</em>
-          </h2>
-          <p>
-            More than a menu, Matcha Cuisine is a little
-            corner of Bloxburg made for sharing good food
-            and making sweet memories.
-          </p>
-        </div>
+        <div className="welcome-cloud welcome-cloud-one" aria-hidden="true" />
+        <div className="welcome-cloud welcome-cloud-two" aria-hidden="true" />
 
-        <div className="welcome-cards">
-          <article className="welcome-card">
-            <span className="welcome-card-icon">♡</span>
-            <h3>Made with care</h3>
-            <p>
-              Every order is handled with a little extra
-              love and attention.
-            </p>
-          </article>
+        <div className="welcome-content">
+          <div className="welcome-heading">
+            <span className="section-kicker">
+              <span>✳</span> A LITTLE ABOUT US
+            </span>
 
-          <article className="welcome-card">
-            <span className="welcome-card-icon">✿</span>
-            <h3>A cosy community</h3>
-            <p>
-              Find your people, share a little joy, and
-              feel right at home.
-            </p>
-          </article>
+            <h2>
+              A little place to
+              <br />
+              <em>feel at home.</em>
+            </h2>
 
-          <article className="welcome-card">
-            <span className="welcome-card-icon">☁</span>
-            <h3>Sweet little moments</h3>
             <p>
-              From everyday favourites to seasonal
-              treats, there's always something lovely.
+              Good food, kind people, and little moments
+              that make you smile. That's the heart of
+              Matcha Cuisine.
             </p>
-          </article>
+          </div>
+
+          <div className="welcome-cards">
+            <article className="welcome-card welcome-card-care">
+              <div className="welcome-illustration" aria-hidden="true">
+                <span className="illustration-cloud" />
+                <span className="illustration-sparkle sparkle-left">✦</span>
+                <span className="illustration-main">♡</span>
+                <span className="illustration-sparkle sparkle-right">✧</span>
+                <span className="illustration-caption">with love</span>
+              </div>
+
+              <span className="welcome-card-number">01 — THE LITTLE DETAILS</span>
+              <h3>Made with care</h3>
+              <p>
+                Every order gets a little extra love,
+                thought, and attention to detail.
+              </p>
+            </article>
+
+            <article className="welcome-card welcome-card-community">
+              <div className="welcome-illustration" aria-hidden="true">
+                <span className="illustration-cloud" />
+                <span className="illustration-sparkle sparkle-left">✧</span>
+                <span className="illustration-main">✿</span>
+                <span className="illustration-sparkle sparkle-right">✦</span>
+                <span className="illustration-caption">grow together</span>
+              </div>
+
+              <span className="welcome-card-number">02 — OUR LITTLE CORNER</span>
+              <h3>A cosy community</h3>
+              <p>
+                A friendly little corner to connect,
+                share joy, and feel welcome.
+              </p>
+            </article>
+
+            <article className="welcome-card welcome-card-moments">
+              <div className="welcome-illustration" aria-hidden="true">
+                <span className="illustration-cloud" />
+                <span className="illustration-sparkle sparkle-left">✦</span>
+                <span className="illustration-main">☁</span>
+                <span className="illustration-sparkle sparkle-right">✧</span>
+                <span className="illustration-caption">little joys</span>
+              </div>
+
+              <span className="welcome-card-number">03 — SOMETHING SWEET</span>
+              <h3>Sweet little moments</h3>
+              <p>
+                From everyday favourites to seasonal
+                treats, there's always something lovely.
+              </p>
+            </article>
+          </div>
+
+          <div className="welcome-footer-note">
+            <span className="welcome-footer-flower" aria-hidden="true">✿</span>
+            <span>A little kindness goes a long way.</span>
+            <span className="welcome-footer-flower" aria-hidden="true">✿</span>
+          </div>
         </div>
       </section>
 
