@@ -1,179 +1,58 @@
-import Link from "next/link";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Clock3,
-  Leaf,
-  Sparkles,
-  Star,
-} from "lucide-react";
 
-const highlights = [
-  {
-    number: "01",
-    title: "Made for Bloxburg",
-    description:
-      "A little something special for your next Welcome to Bloxburg moment.",
-    icon: Leaf,
-  },
-  {
-    number: "02",
-    title: "A menu to explore",
-    description:
-      "Browse our food selection and find something you'll love.",
-    icon: Sparkles,
-  },
-  {
-    number: "03",
-    title: "A sweeter experience",
-    description:
-      "Enjoy a cozy, carefully designed ordering experience from start to finish.",
-    icon: Star,
-  },
-];
+import { ArrowDownRight, Leaf } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <>
+    <main>
       <section className="hero-section">
-        <div className="hero-cloud hero-cloud-one" aria-hidden="true" />
-        <div className="hero-cloud hero-cloud-two" aria-hidden="true" />
-        <div className="hero-grain" aria-hidden="true" />
+        <div className="hero-content">
+          <span className="hero-kicker">
+            <Leaf size={15} aria-hidden="true" />
+            A LITTLE TASTE OF HAPPINESS
+          </span>
 
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="eyebrow-line" />
-              YOUR LITTLE BLOXBURG FOOD SPOT
-              <Leaf size={14} aria-hidden="true" />
-            </div>
+          <h1>
+            A little more
+            <br />
+            <em>matcha magic.</em>
+          </h1>
 
-            <h1>
-              A little taste
-              <br />
-              of <span>matcha magic.</span>
-            </h1>
+          <p>
+            Thoughtfully made Bloxburg food, a cosy
+            community, and a little sweetness in
+            every order.
+          </p>
 
-            <p className="hero-description">
-              Welcome to Matcha Cuisine, where cozy vibes meet your
-              favorite Bloxburg food experience. Find your next favorite
-              bite and make every little moment sweeter.
-            </p>
+          <div className="hero-actions">
+            <a href="/menu" className="button button-primary">
+              Explore the menu
+            </a>
+            <a href="/about" className="button button-secondary">
+              Get to know us
+            </a>
+          </div>
+        </div>
 
-            <div className="hero-buttons">
-              <Link href="/menu" className="button-primary">
-                Explore the menu
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-cloud hero-cloud-one" />
+          <div className="hero-cloud hero-cloud-two" />
 
-              <Link href="/about" className="button-secondary">
-                Get to know us
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="hero-note">
-              <span className="hero-note-icon">
-                <Check size={14} aria-hidden="true" />
-              </span>
-              A cozy little corner of Bloxburg
-            </div>
+          <div className="matcha-cup">
+            <div className="cup-leaf">✳</div>
+            <div className="cup-logo">matcha</div>
+            <div className="cup-subtitle">CUISINE</div>
           </div>
 
-          <div className="hero-art" aria-label="Decorative matcha-inspired artwork">
-            <div className="art-halo art-halo-back" />
-            <div className="art-halo art-halo-front" />
-
-            <div className="art-sparkle art-sparkle-one">✧</div>
-            <div className="art-sparkle art-sparkle-two">✦</div>
-            <div className="art-sparkle art-sparkle-three">✧</div>
-
-            <div className="art-leaf art-leaf-one">
-              <Leaf size={42} strokeWidth={1.2} />
-            </div>
-            <div className="art-leaf art-leaf-two">
-              <Leaf size={29} strokeWidth={1.2} />
-            </div>
-
-            <div className="matcha-cup">
-              <div className="cup-rim" />
-              <div className="cup-foam">
-                <span className="foam-heart">♡</span>
-              </div>
-              <div className="cup-body">
-                <span className="cup-logo-leaf">
-                  <Leaf size={24} strokeWidth={1.4} />
-                </span>
-                <span className="cup-logo-text">matcha</span>
-                <span className="cup-logo-small">CUISINE</span>
-              </div>
-              <div className="cup-base" />
-            </div>
-
-            <div className="art-caption">
-              <span className="caption-flower">✿</span>
-              <div>
-                <strong>A little lovely</strong>
-                <span>made with matcha magic</span>
-              </div>
-            </div>
-
-            <div className="art-side-note">
-              <span>slow down</span>
-              <span className="side-note-line" />
-              <span>enjoy a little</span>
-            </div>
-          </div>
+          <span className="hero-sparkle sparkle-one">✦</span>
+          <span className="hero-sparkle sparkle-two">✧</span>
+          <span className="hero-sparkle sparkle-three">✳</span>
+          <span className="hero-floating-leaf leaf-one">❧</span>
+          <span className="hero-floating-leaf leaf-two">❧</span>
         </div>
 
         <div className="hero-bottom">
           <span>MADE FOR LITTLE MOMENTS</span>
           <ArrowDownRight size={16} aria-hidden="true" />
-        </div>
-      </section>
-
-      <section className="welcome-section">
-        <div className="section-heading">
-          <span className="section-kicker">
-            <span>✳</span> A WARM LITTLE WELCOME
-          </span>
-
-          <h2>
-            Your next favorite
-            <br />
-            <span>moment starts here.</span>
-          </h2>
-
-          <p>
-            Whether you're stopping by for a quick bite or exploring
-            something new, we're happy to have you here.
-          </p>
-        </div>
-
-        <div className="highlight-grid">
-          {highlights.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <article className="highlight-card" key={item.number}>
-                <div className="highlight-card-top">
-                  <span className="highlight-number">{item.number}</span>
-                  <span className="highlight-icon">
-                    <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                </div>
-
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-
-                <div className="highlight-decoration" aria-hidden="true">
-                  ✧
-                </div>
-              </article>
-            );
-          })}
         </div>
       </section>
 
@@ -251,6 +130,53 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="welcome-section">
+        <div className="welcome-heading">
+          <span className="section-kicker">
+            <span>✳</span> WELCOME TO MATCHA CUISINE
+          </span>
+          <h2>
+            Made with love,
+            <br />
+            <em>served with a smile.</em>
+          </h2>
+          <p>
+            More than a menu, Matcha Cuisine is a little
+            corner of Bloxburg made for sharing good food
+            and making sweet memories.
+          </p>
+        </div>
+
+        <div className="welcome-cards">
+          <article className="welcome-card">
+            <span className="welcome-card-icon">♡</span>
+            <h3>Made with care</h3>
+            <p>
+              Every order is handled with a little extra
+              love and attention.
+            </p>
+          </article>
+
+          <article className="welcome-card">
+            <span className="welcome-card-icon">✿</span>
+            <h3>A cosy community</h3>
+            <p>
+              Find your people, share a little joy, and
+              feel right at home.
+            </p>
+          </article>
+
+          <article className="welcome-card">
+            <span className="welcome-card-icon">☁</span>
+            <h3>Sweet little moments</h3>
+            <p>
+              From everyday favourites to seasonal
+              treats, there's always something lovely.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section className="closing-note">
         <div className="closing-flower" aria-hidden="true">
           ✿
@@ -258,6 +184,6 @@ export default function HomePage() {
         <p>A little kindness, a little sweetness, a little matcha magic.</p>
         <span>WE'RE SO HAPPY YOU'RE HERE</span>
       </section>
-    </>
+    </main>
   );
 }
