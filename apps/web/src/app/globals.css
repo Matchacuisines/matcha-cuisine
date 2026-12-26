@@ -1,7 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
+
 :root {
+  /* Brand colors */
   --cream: #f8f6ee;
   --cream-light: #fffdf8;
   --sage: #dce6d4;
@@ -13,7 +15,33 @@
   --gold: #b59a61;
   --border: #e8e5d9;
   --white: #ffffff;
+
+  /* Typography */
+  --font-body: "DM Sans", sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+
+  /* Consistent spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Border styles */
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+
+  /* Shared shadows */
+  --shadow-soft: 0 8px 24px rgb(52 75 49 / 7%);
+  --shadow-card: 0 12px 30px rgb(52 75 49 / 8%);
 }
+
 
 * {
   box-sizing: border-box;
