@@ -2,7 +2,7 @@ import { ArrowDownRight, Leaf } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <main>
+<>
 
       <section className="hero-section">
         <div className="hero-grain" aria-hidden="true" />
@@ -259,6 +259,6 @@ export default function HomePage() {
         <p>A little kindness, a little sweetness, a little matcha magic.</p>
         <span>WE'RE SO HAPPY YOU'RE HERE</span>
       </section>
-    </main>
+</>
   );
 }
