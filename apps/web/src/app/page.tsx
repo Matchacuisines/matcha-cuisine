@@ -4,50 +4,88 @@ import { ArrowDownRight, Leaf } from "lucide-react";
 export default function HomePage() {
   return (
     <main>
+
       <section className="hero-section">
-        <div className="hero-content">
-          <span className="hero-kicker">
-            <Leaf size={15} aria-hidden="true" />
-            A LITTLE TASTE OF HAPPINESS
-          </span>
+        <div className="hero-grain" aria-hidden="true" />
 
-          <h1>
-            A little more
-            <br />
-            <em>matcha magic.</em>
-          </h1>
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <span className="eyebrow">
+              <span className="eyebrow-line" />
+              A LITTLE TASTE OF HAPPINESS
+            </span>
 
-          <p>
-            Thoughtfully made Bloxburg food, a cosy
-            community, and a little sweetness in
-            every order.
-          </p>
+            <h1>
+              A little more
+              <br />
+              <span>matcha magic.</span>
+            </h1>
 
-          <div className="hero-actions">
-            <a href="/menu" className="button button-primary">
-              Explore the menu
-            </a>
-            <a href="/about" className="button button-secondary">
-              Get to know us
-            </a>
+            <p className="hero-description">
+              Thoughtfully made Bloxburg food, a cosy
+              community, and a little sweetness in
+              every order. Welcome to your new favourite
+              little corner of Matcha Cuisine.
+            </p>
+
+            <div className="hero-buttons">
+              <a href="/menu" className="button-primary">
+                Explore the menu
+                <ArrowDownRight size={16} aria-hidden="true" />
+              </a>
+
+              <a href="/about" className="button-secondary">
+                Get to know us
+              </a>
+            </div>
+
+            <div className="hero-note">
+              <span className="hero-note-icon">✿</span>
+              <span>A little kindness in every order.</span>
+            </div>
           </div>
-        </div>
 
-        <div className="hero-visual" aria-hidden="true">
-          <div className="hero-cloud hero-cloud-one" />
-          <div className="hero-cloud hero-cloud-two" />
+          <div className="hero-art" aria-hidden="true">
+            <div className="art-halo art-halo-back" />
+            <div className="art-halo art-halo-front" />
 
-          <div className="matcha-cup">
-            <div className="cup-leaf">✳</div>
-            <div className="cup-logo">matcha</div>
-            <div className="cup-subtitle">CUISINE</div>
+            <div className="matcha-cup">
+              <div className="cup-rim" />
+              <div className="cup-foam">
+                <span className="foam-heart">♡</span>
+              </div>
+
+              <div className="cup-body">
+                <div className="cup-logo-leaf">
+                  <Leaf size={23} />
+                </div>
+                <span className="cup-logo-text">matcha</span>
+                <span className="cup-logo-small">CUISINE</span>
+              </div>
+
+              <div className="cup-base" />
+            </div>
+
+            <span className="art-sparkle art-sparkle-one">✦</span>
+            <span className="art-sparkle art-sparkle-two">✧</span>
+            <span className="art-sparkle art-sparkle-three">✳</span>
+
+            <span className="art-leaf art-leaf-one">❧</span>
+            <span className="art-leaf art-leaf-two">❧</span>
+
+            <div className="art-caption">
+              <span className="caption-flower">✿</span>
+              <div>
+                <strong>Made with love</strong>
+                <span>A little matcha magic</span>
+              </div>
+            </div>
+
+            <div className="art-side-note">
+              <span className="side-note-line" />
+              MADE FOR LITTLE MOMENTS
+            </div>
           </div>
-
-          <span className="hero-sparkle sparkle-one">✦</span>
-          <span className="hero-sparkle sparkle-two">✧</span>
-          <span className="hero-sparkle sparkle-three">✳</span>
-          <span className="hero-floating-leaf leaf-one">❧</span>
-          <span className="hero-floating-leaf leaf-two">❧</span>
         </div>
 
         <div className="hero-bottom">
