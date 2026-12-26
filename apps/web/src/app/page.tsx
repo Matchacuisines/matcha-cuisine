@@ -72,14 +72,6 @@ export default function HomePage() {
             <span className="art-leaf art-leaf-one">❧</span>
             <span className="art-leaf art-leaf-two">❧</span>
 
-            <div className="art-caption">
-              <span className="caption-flower">✿</span>
-              <div>
-                <strong>Made with love</strong>
-                <span>A little matcha magic</span>
-              </div>
-            </div>
-
             <div className="art-side-note">
               <span className="side-note-line" />
               MADE FOR LITTLE MOMENTS
