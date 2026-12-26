@@ -15,7 +15,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`site-button site-button--${variant} ${className}`.trim()}
+className={`button-${variant} ${className}`.trim()}
       {...props}
     >
       {children}
