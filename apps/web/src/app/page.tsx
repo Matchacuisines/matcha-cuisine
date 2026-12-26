@@ -106,6 +106,7 @@ export default function HomePage() {
 
 
 <FoodCard
+<div className="featured-scroll">
   name="Fluffy Pancakes"
   category="BREAKFAST"
   description="A cosy classic worth coming back for."
@@ -140,6 +141,7 @@ export default function HomePage() {
   rank="04"
   visualClass="food-cookies"
 />
+</div>
 
         <div className="featured-scroll-note">
           <span>SWIPE TO DISCOVER</span>
