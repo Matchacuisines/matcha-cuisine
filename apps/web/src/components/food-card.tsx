@@ -6,6 +6,8 @@ type FoodCardProps = {
   image?: string;
   emoji?: string;
   price?: string;
+  rank?: string;
+  visualClass?: string;
 };
 
 export default function FoodCard({
@@ -15,19 +17,19 @@ export default function FoodCard({
   image,
   emoji = "🍵",
   price,
+  rank,
+  visualClass = "",
 }: FoodCardProps) {
   return (
     <article className="featured-food-card">
-      <div className="featured-food-visual">
+      <div className={`featured-food-visual ${visualClass}`.trim()}>
         {image ? (
-          <img
-            src={image}
-            alt={name}
-            loading="lazy"
-          />
+          <img src={image} alt={name} loading="lazy" />
         ) : (
           <span aria-hidden="true">{emoji}</span>
         )}
+
+        {rank && <span className="food-rank">{rank}</span>}
       </div>
 
       <div className="featured-food-info">
