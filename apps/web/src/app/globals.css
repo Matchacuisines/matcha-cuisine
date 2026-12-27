@@ -1,8 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
-b
-
 :root {
   /* Brand colors */
   --cream: #f8f6ee;
@@ -1386,7 +1384,7 @@ font-family: var(--font-heading);
   gap: 8px;
   padding: 9px 12px;
 border: 1px solid var(--border);
-  border-radius: 30px;
+border-radius: var(--radius-pill);
   color: var(--matcha-dark);
   background: rgb(255 253 248 / 70%);
   font-size: 10px;
