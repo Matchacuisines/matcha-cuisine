@@ -24,8 +24,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <SiteHeader />
+<body>
+  <a className="skip-link" href="#main-content">
+    Skip to main content
+  </a>
+  <SiteHeader />
         <main id="main-content">{children}</main>
         <footer className="site-footer">
           <p>Made with a little matcha magic 🍵</p>
