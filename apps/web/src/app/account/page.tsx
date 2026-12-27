@@ -335,7 +335,15 @@ redirectTo: "https://matcha-cuisines.matchacuisine.workers.dev/auth/callback",
   {!isEditing ? (
     <>
       <div className="account-profile-hero">
-        <div className="account-avatar-fallback">🍵</div>
+{user.user_metadata?.avatar_url || user.user_metadata?.picture ? (
+  <img
+    className="account-avatar-fallback account-discord-avatar"
+    src={user.user_metadata.avatar_url || user.user_metadata.picture}
+    alt={`${discordName}'s Discord avatar`}
+  />
+) : (
+  <div className="account-avatar-fallback">🍵</div>
+)}
         <p className="account-profile-kicker">✧ YOUR MATCHA PROFILE ✧</p>
         <h2>{profile.preferred_display_name || "Matcha Cutie"}</h2>
         <p className="account-profile-subtitle">
