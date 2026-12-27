@@ -314,153 +314,234 @@ redirectTo: "https://matcha-cuisines.matchacuisine.workers.dev/auth/callback",
           </button>
         </header>
 
-        <div className="account-profile-card">
-          <div className="account-card-heading">
-            <span className="account-section-icon">❀</span>
-            <div>
-              <h2>Your profile</h2>
-              <p>A few little details about you.</p>
-            </div>
-          </div>
+<div className="account-profile-card">
+  <div className="account-card-heading">
+    <span className="account-section-icon">❀</span>
+    <div>
+      <h2>Your little profile</h2>
+      <p>Your details, all in one place. ♡</p>
+    </div>
+  </div>
 
-          <div className="account-discord-detail">
-            <span className="account-discord-dot" />
-            <div>
-              <span className="account-field-label">CONNECTED DISCORD</span>
-              <strong>{discordName}</strong>
-            </div>
-            <span className="account-connected-label">Connected ✓</span>
-          </div>
+  <div className="account-discord-detail">
+    <span className="account-discord-dot" />
+    <div>
+      <span className="account-field-label">CONNECTED DISCORD</span>
+      <strong>{discordName}</strong>
+    </div>
+    <span className="account-connected-label">Connected ✓</span>
+  </div>
 
-          <form onSubmit={saveProfile}>
-            <div className="account-form-grid">
-              <label className="account-field">
-                <span>Preferred display name</span>
-                <input
-                  value={profile.preferred_display_name}
-                  onChange={(event) =>
-                    updateProfile("preferred_display_name", event.target.value)
-                  }
-                  maxLength={60}
-                  placeholder="What should we call you?"
-                />
-              </label>
+  {!isEditing ? (
+    <>
+      <div className="account-profile-hero">
+        <div className="account-avatar-fallback">🍵</div>
+        <p className="account-profile-kicker">✧ YOUR MATCHA PROFILE ✧</p>
+        <h2>{profile.preferred_display_name || "Matcha Cutie"}</h2>
+        <p className="account-profile-subtitle">
+          a little corner just for you ♡
+        </p>
+        <button
+          type="button"
+          className="account-edit-button"
+          onClick={() => {
+            setNotice("");
+            setError("");
+            setIsEditing(true);
+          }}
+        >
+          ✎ Edit Profile
+        </button>
+      </div>
 
-              <label className="account-field">
-                <span>Roblox username</span>
-                <input
-                  value={profile.roblox_username}
-                  onChange={(event) =>
-                    updateProfile("roblox_username", event.target.value)
-                  }
-                  maxLength={30}
-                  placeholder="Your Roblox username"
-                />
-              </label>
-
-              <label className="account-field">
-                <span>Timezone</span>
-                <input
-                  value={profile.timezone}
-                  onChange={(event) => updateProfile("timezone", event.target.value)}
-                  placeholder="e.g. America/New_York"
-                />
-                <small>Use a timezone name such as America/New_York or UTC.</small>
-              </label>
-
-              <div className="account-field">
-                <span>Available days</span>
-                <div className="account-day-grid">
-                  {days.map((day) => (
-                    <label
-                      key={day}
-                      className={`account-day-chip ${
-                        profile.available_days.includes(day) ? "is-selected" : ""
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={profile.available_days.includes(day)}
-                        onChange={() => toggleDay(day)}
-                      />
-                      {day.slice(0, 3)}
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <label className="account-field">
-                <span>Availability starts</span>
-                <input
-                  type="time"
-                  value={profile.availability_start}
-                  onChange={(event) =>
-                    updateProfile("availability_start", event.target.value)
-                  }
-                />
-              </label>
-
-              <label className="account-field">
-                <span>Availability ends</span>
-                <input
-                  type="time"
-                  value={profile.availability_end}
-                  onChange={(event) =>
-                    updateProfile("availability_end", event.target.value)
-                  }
-                />
-              </label>
-
-              <label className="account-field account-field-full">
-                <span>Availability notes</span>
-                <textarea
-                  value={profile.availability_notes}
-                  onChange={(event) =>
-                    updateProfile("availability_notes", event.target.value)
-                  }
-                  maxLength={1000}
-                  rows={4}
-                  placeholder="Anything else we should know about your availability?"
-                />
-              </label>
-            </div>
-
-            <label className="account-preference">
-              <input
-                type="checkbox"
-                checked={profile.hide_completed_orders}
-                onChange={(event) =>
-                  updateProfile("hide_completed_orders", event.target.checked)
-                }
-              />
-              <span>
-                <strong>Hide completed orders</strong>
-                <small>Keep completed orders out of your default order view.</small>
-              </span>
-            </label>
-
-            {error && (
-              <p className="account-message account-message-error" role="alert">
-                {error}
-              </p>
-            )}
-            {notice && (
-              <p className="account-message account-message-success" role="status">
-                {notice}
-              </p>
-            )}
-
-            <div className="account-form-actions">
-              <button
-                type="submit"
-                className="account-discord-button account-save-button"
-                disabled={saving}
-              >
-                {saving ? "Saving your changes..." : "Save changes ♡"}
-              </button>
-            </div>
-          </form>
+      <div className="account-info-grid">
+        <div className="account-info-tile">
+          <span>🎮</span>
+          <small>ROBLOX USERNAME</small>
+          <strong>{profile.roblox_username || "Not added yet"}</strong>
         </div>
+        <div className="account-info-tile">
+          <span>🌎</span>
+          <small>TIMEZONE</small>
+          <strong>{profile.timezone || "UTC"}</strong>
+        </div>
+        <div className="account-info-tile">
+          <span>🌷</span>
+          <small>AVAILABLE DAYS</small>
+          <strong>
+            {profile.available_days.length
+              ? profile.available_days.join(", ")
+              : "Not added yet"}
+          </strong>
+        </div>
+        <div className="account-info-tile">
+          <span>🕰️</span>
+          <small>AVAILABILITY HOURS</small>
+          <strong>
+            {profile.availability_start && profile.availability_end
+              ? `${profile.availability_start} – ${profile.availability_end}`
+              : "Not added yet"}
+          </strong>
+        </div>
+        <div className="account-info-tile">
+          <span>🧾</span>
+          <small>ORDER DISPLAY</small>
+          <strong>
+            {profile.hide_completed_orders
+              ? "Completed orders hidden"
+              : "Completed orders visible"}
+          </strong>
+        </div>
+      </div>
+
+      <div className="account-notes-card">
+        <span>✿ A LITTLE NOTE</span>
+        <p>{profile.availability_notes || "No extra notes added yet. ♡"}</p>
+      </div>
+    </>
+  ) : (
+    <form onSubmit={saveProfile}>
+      <div className="account-form-grid">
+        <label className="account-field">
+          <span>Preferred display name</span>
+          <input
+            value={profile.preferred_display_name}
+            onChange={(event) =>
+              updateProfile("preferred_display_name", event.target.value)
+            }
+            maxLength={60}
+            placeholder="What should we call you?"
+          />
+        </label>
+
+        <label className="account-field">
+          <span>Roblox username</span>
+          <input
+            value={profile.roblox_username}
+            onChange={(event) =>
+              updateProfile("roblox_username", event.target.value)
+            }
+            maxLength={30}
+            placeholder="Your Roblox username"
+          />
+        </label>
+
+        <label className="account-field">
+          <span>Timezone</span>
+          <input
+            value={profile.timezone}
+            onChange={(event) => updateProfile("timezone", event.target.value)}
+            placeholder="e.g. America/New_York"
+          />
+          <small>Use a timezone name such as America/New_York or UTC.</small>
+        </label>
+
+        <div className="account-field">
+          <span>Available days</span>
+          <div className="account-day-grid">
+            {days.map((day) => (
+              <label
+                key={day}
+                className={`account-day-chip ${
+                  profile.available_days.includes(day) ? "is-selected" : ""
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={profile.available_days.includes(day)}
+                  onChange={() => toggleDay(day)}
+                />
+                {day.slice(0, 3)}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <label className="account-field">
+          <span>Availability starts</span>
+          <input
+            type="time"
+            value={profile.availability_start}
+            onChange={(event) =>
+              updateProfile("availability_start", event.target.value)
+            }
+          />
+        </label>
+
+        <label className="account-field">
+          <span>Availability ends</span>
+          <input
+            type="time"
+            value={profile.availability_end}
+            onChange={(event) =>
+              updateProfile("availability_end", event.target.value)
+            }
+          />
+        </label>
+
+        <label className="account-field account-field-full">
+          <span>Availability notes</span>
+          <textarea
+            value={profile.availability_notes}
+            onChange={(event) =>
+              updateProfile("availability_notes", event.target.value)
+            }
+            maxLength={1000}
+            rows={4}
+            placeholder="Anything else we should know about your availability?"
+          />
+        </label>
+      </div>
+
+      <label className="account-preference">
+        <input
+          type="checkbox"
+          checked={profile.hide_completed_orders}
+          onChange={(event) =>
+            updateProfile("hide_completed_orders", event.target.checked)
+          }
+        />
+        <span>
+          <strong>Hide completed orders</strong>
+          <small>Keep completed orders out of your default order view.</small>
+        </span>
+      </label>
+
+      {error && (
+        <p className="account-message account-message-error" role="alert">
+          {error}
+        </p>
+      )}
+      {notice && (
+        <p className="account-message account-message-success" role="status">
+          {notice}
+        </p>
+      )}
+
+      <div className="account-form-actions">
+        <button
+          type="button"
+          className="account-cancel-button"
+          onClick={() => {
+            setIsEditing(false);
+            setError("");
+            setNotice("");
+          }}
+          disabled={saving}
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="account-discord-button account-save-button"
+          disabled={saving}
+        >
+          {saving ? "Saving your changes..." : "Save changes ♡"}
+        </button>
+      </div>
+    </form>
+  )}
+</div>
 
         <p className="account-bottom-note">
           <span>✧</span> a little matcha magic, just for you <span>✧</span>
