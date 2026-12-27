@@ -3031,3 +3031,70 @@ border-radius: var(--radius-medium);
     min-width: 0;
   }
 }
+
+
+/* Compact, cute Matcha Cuisine profile */
+
+.account-profile-hero {
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f5f6ed, #eaf0e2);
+}
+
+.account-avatar-fallback.account-discord-avatar {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  padding: 0;
+  border: 3px solid #fffdf8;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.account-profile-kicker {
+  margin-bottom: 6px;
+  font-size: 8px;
+}
+
+.account-profile-hero h2 {
+  font-size: 23px;
+}
+
+.account-profile-subtitle {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.account-edit-button {
+  min-height: 35px;
+  margin-top: 13px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.account-info-grid {
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.account-info-tile {
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.account-info-tile > span {
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+
+.account-info-tile small {
+  font-size: 8px;
+}
+
+.account-notes-card {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 12px;
+}
