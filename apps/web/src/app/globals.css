@@ -1938,7 +1938,7 @@ border-radius: var(--radius-large);
     column-gap: 17px;
     align-items: center;
     padding: 12px;
-    border-radius: 18px;
+border-radius: var(--radius-large);
     text-align: left;
   }
 
