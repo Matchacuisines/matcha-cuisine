@@ -1414,8 +1414,8 @@ font-family: var(--font-heading);
 .featured-food-card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #e6e6d9;
-  border-radius: 7px;
+border: 1px solid var(--border);
+border-radius: var(--radius-card);
   background: var(--cream-light);
   scroll-snap-align: start;
   transition: transform 180ms ease, box-shadow 180ms ease;
