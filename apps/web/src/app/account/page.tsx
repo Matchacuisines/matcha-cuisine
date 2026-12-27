@@ -120,7 +120,7 @@ export default function AccountPage() {
       const { error: signInError } = await supabase.auth.signInWithOAuth({
         provider: "discord",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+redirectTo: "https://matcha-cuisines.matchacuisine.workers.dev/auth/callback",
           scopes: "identify",
         },
       });
