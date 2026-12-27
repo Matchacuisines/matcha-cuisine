@@ -41,6 +41,7 @@ export default function AccountPage() {
   const [profile, setProfile] = useState<Profile>(emptyProfile);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState("");
@@ -179,6 +180,7 @@ redirectTo: "https://matcha-cuisines.matchacuisine.workers.dev/auth/callback",
 
       if (saveError) throw saveError;
       setNotice("Your profile has been saved successfully. ♡");
+      setIsEditing(false);
     } catch {
       setError(
         "We couldn't save your changes. Please try again. If this continues, your profile table permissions may need checking.",
