@@ -40,7 +40,9 @@ export default function HomePage() {
             </div>
 
             <div className="hero-note">
-              <span className="hero-note-icon">✿</span>
+<span className="hero-note-icon" aria-hidden="true">
+  ✿
+</span>
               <span>A little kindness in every order.</span>
             </div>
           </div>
