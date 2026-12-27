@@ -1674,7 +1674,7 @@ font-family: var(--font-heading);
   flex-direction: column;
   overflow: hidden;
   padding: 14px 14px 25px;
-  border: 1px solid rgb(143 160 126 / 24%);
+border: 1px solid var(--border);
 border-radius: var(--radius-card);
   background: rgb(255 254 248 / 78%);
   box-shadow:
