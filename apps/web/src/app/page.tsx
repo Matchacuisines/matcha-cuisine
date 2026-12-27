@@ -104,7 +104,12 @@ export default function HomePage() {
           </span>
         </div>
 
-<div className="featured-scroll">
+<div
+  className="featured-scroll"
+  role="region"
+  aria-label="This week's featured foods"
+  tabIndex={0}
+>
   <FoodCard
     name="Fluffy Pancakes"
     category="BREAKFAST"
