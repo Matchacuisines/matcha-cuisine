@@ -6,15 +6,26 @@ export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const supabase = await createClient();
 
-  if (code) {
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-
-    if (!error) {
-      return NextResponse.redirect(new URL("/account", request.url));
-    }
+  if (!code) {
+    return NextResponse.redirect(
+      new URL("/login?error=missing_code", request.url),
+    );
   }
 
-  return NextResponse.redirect(
-    new URL("/login?error=oauth_callback", request.url),
-  );
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+  if (error) {
+    // Show a safe error category, not tokens or private credentials.
+    const reason = error.message.toLowerCase().includes("code verifier")
+      ? "code_verifier"
+      : error.message.toLowerCase().includes("expired")
+        ? "expired_code"
+        : "exchange_failed";
+
+    return NextResponse.redirect(
+      new URL(`/login?error=${reason}`, request.url),
+    );
+  }
+
+  return NextResponse.redirect(new URL("/account", request.url));
 }
