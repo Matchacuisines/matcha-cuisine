@@ -274,7 +274,7 @@ font-family: var(--font-heading);
     min-height: 38px;
     padding: 8px 10px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+border-radius: var(--radius-medium);
     color: var(--matcha-dark);
     background: var(--cream-light);
     cursor: pointer;
