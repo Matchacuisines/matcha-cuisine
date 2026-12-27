@@ -935,7 +935,7 @@ font-family: var(--font-heading);
 .highlight-card h3 {
   margin: 22px 0 8px;
   color: var(--matcha-dark);
-  font-family: "Playfair Display", Georgia, serif;
+font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1094,7 +1094,7 @@ font-family: var(--font-heading);
 .closing-note p {
   margin: 13px 0 10px;
   color: var(--matcha-dark);
-  font-family: "Playfair Display", Georgia, serif;
+font-family: var(--font-heading);
   font-size: clamp(18px, 2.5vw, 25px);
   font-style: italic;
 }
@@ -1480,7 +1480,7 @@ font-family: var(--font-heading);
 .featured-food-info h3 {
   margin: 7px 0;
   color: var(--matcha-dark);
-  font-family: "Playfair Display", Georgia, serif;
+font-family: var(--font-heading);
   font-size: 19px;
   font-weight: 600;
 }
@@ -1845,7 +1845,7 @@ font-family: var(--font-heading);
 .welcome-card h3 {
   margin: 10px 0 8px;
   color: #3f5839;
-  font-family: "Playfair Display", Georgia, serif;
+font-family: var(--font-heading);
   font-size: clamp(19px, 2vw, 23px);
   font-weight: 500;
   letter-spacing: -0.025em;
