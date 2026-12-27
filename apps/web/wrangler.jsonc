@@ -1,7 +1,7 @@
 
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-"name": "matcha-cuisines",
+	"name": "matcha-cuisines",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-26",
   "compatibility_flags": [
@@ -9,7 +9,7 @@
   ],
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://mypafqwlhbemjzqsjyzm.supabase.co",
-    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "YOUR_SUPABASE_PUBLISHABLE_KEY"
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_ZJ93OE2_qjowDiV3sedK2w_E_Q2AObQ"
   },
   "assets": {
     "directory": ".open-next/assets",
