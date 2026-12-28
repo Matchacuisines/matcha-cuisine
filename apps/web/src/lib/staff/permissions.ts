@@ -1,4 +1,3 @@
-
 /**
  * Matcha Cuisine — Staff Permission Registry
  *
@@ -239,22 +238,19 @@ export function hasPermission(
  * This helper is an additional policy check, not a substitute
  * for verifying the actor's actual Discord roles on the server.
  */
+
 export function canManageOwnerAccess(
-  actor: VerifiedStaffAccess | if (!actor || !canAccessStaffSystem(actor)) return false;,
+  actor: VerifiedStaffAccess | null,
 ): boolean {
-  if (!canAccessStaffSystem(actor)) return false;
+  if (!actor || !canAccessStaffSystem(actor)) return false;
 
   return actor.discordRoleIds.includes(STAFF_ROLE_IDS.OWNER);
 }
 
-/**
- * Owner-only actions must not be granted by combining
- * permissions from other roles.
- */
 export function isOwner(
-  staff: VerifiedStaffAccess | if (!staff || !canAccessStaffSystem(staff)) return false;,
+  staff: VerifiedStaffAccess | null,
 ): boolean {
-  if (!canAccessStaffSystem(staff)) return false;
+  if (!staff || !canAccessStaffSystem(staff)) return false;
 
   return staff.discordRoleIds.includes(STAFF_ROLE_IDS.OWNER);
 }
