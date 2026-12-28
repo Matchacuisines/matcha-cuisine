@@ -1,5 +1,5 @@
-
 import Link from "next/link";
+import "./menu.css";
 import { createClient } from "../../lib/supabase/server";
 import MenuCatalogue from "../../components/menu-catalogue";
 
