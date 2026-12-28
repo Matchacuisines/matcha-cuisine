@@ -1,0 +1,418 @@
+
+"use client";
+
+import { useMemo, useState } from "react";
+
+type MenuCategory = {
+  id: string;
+  name: string;
+  slug: string;
+  parent_id: string | null;
+  sort_order: number;
+};
+
+type MenuItem = {
+  id: string;
+  name: string;
+  description: string | null;
+  image_url: string | null;
+  in_season_price: number;
+  off_season_price: number;
+  is_seasonal: boolean;
+  category_id: string | null;
+};
+
+type MenuCatalogueProps = {
+  categories: MenuCategory[];
+  items: MenuItem[];
+};
+
+const formatPrice = (price: number) =>
+  `${Number(price).toLocaleString("en-US")} BBC`;
+
+export default function MenuCatalogue({
+  categories,
+  items,
+}: MenuCatalogueProps) {
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [seasonalOnly, setSeasonalOnly] = useState(false);
+
+  const sortedCategories = useMemo(
+    () => [...categories].sort((a, b) => a.sort_order - b.sort_order),
+    [categories]
+  );
+
+  const categoryMap = useMemo(
+    () => new Map(sortedCategories.map((category) => [category.id, category])),
+    [sortedCategories]
+  );
+
+  const childrenOf = (parentId: string | null) =>
+    sortedCategories.filter((category) => category.parent_id === parentId);
+
+  const categoryAndDescendantIds = useMemo(() => {
+    const collect = (categoryId: string): string[] => [
+      categoryId,
+      ...sortedCategories
+        .filter((category) => category.parent_id === categoryId)
+        .flatMap((category) => collect(category.id)),
+    ];
+
+    return selectedCategory === "all"
+      ? null
+      : new Set(collect(selectedCategory));
+  }, [selectedCategory, sortedCategories]);
+
+  const filteredItems = useMemo(() => {
+    const term = search.trim().toLowerCase();
+
+    return items.filter((item) => {
+      const matchesSearch =
+        !term ||
+        item.name.toLowerCase().includes(term) ||
+        (item.description ?? "").toLowerCase().includes(term) ||
+        (categoryMap.get(item.category_id ?? "")?.name ?? "")
+          .toLowerCase()
+          .includes(term);
+
+      const matchesCategory =
+        !categoryAndDescendantIds ||
+        (item.category_id !== null &&
+          categoryAndDescendantIds.has(item.category_id));
+
+      const matchesSeason = !seasonalOnly || item.is_seasonal;
+
+      return matchesSearch && matchesCategory && matchesSeason;
+    });
+  }, [
+    items,
+    search,
+    categoryMap,
+    categoryAndDescendantIds,
+    seasonalOnly,
+  ]);
+
+  const visibleItemIds = useMemo(
+    () => new Set(filteredItems.map((item) => item.id)),
+    [filteredItems]
+  );
+
+  const visibleCategories = useMemo(() => {
+    const ids = new Set<string>();
+
+    for (const item of filteredItems) {
+      if (!item.category_id) continue;
+
+      let current = categoryMap.get(item.category_id);
+
+      while (current) {
+        ids.add(current.id);
+        current = current.parent_id
+          ? categoryMap.get(current.parent_id)
+          : undefined;
+      }
+    }
+
+    return ids;
+  }, [filteredItems, categoryMap]);
+
+  const renderItem = (item: MenuItem) => (
+    <article className="mc-food-card" key={item.id}>
+      <div className="mc-food-image-wrap">
+        {item.image_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            className="mc-food-image"
+            src={item.image_url}
+            alt={item.name}
+            loading="lazy"
+          />
+        ) : (
+          <div className="mc-food-placeholder" aria-label="No food image available">
+            <span aria-hidden="true">🍵</span>
+            <small>Made with matcha love</small>
+          </div>
+        )}
+
+        {item.is_seasonal && (
+          <span className="mc-seasonal-badge">✦ Seasonal</span>
+        )}
+      </div>
+
+      <div className="mc-food-details">
+        <div className="mc-food-heading-row">
+          <h3>{item.name}</h3>
+          <span className="mc-food-sparkle" aria-hidden="true">
+            ✧
+          </span>
+        </div>
+
+        {item.description && (
+          <p className="mc-food-description">{item.description}</p>
+        )}
+
+        <div className="mc-food-price-area">
+          {item.is_seasonal ? (
+            <>
+              <div className="mc-price-line">
+                <span>In season</span>
+                <strong>{formatPrice(item.in_season_price)}</strong>
+              </div>
+              <div className="mc-price-line mc-price-off-season">
+                <span>Off season</span>
+                <strong>{formatPrice(item.off_season_price)}</strong>
+              </div>
+            </>
+          ) : (
+            <div className="mc-price-line mc-price-current">
+              <span>Menu price</span>
+              <strong>{formatPrice(item.in_season_price)}</strong>
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+
+  const renderCategory = (category: MenuCategory, depth = 0) => {
+    if (!visibleCategories.has(category.id)) return null;
+
+    const categoryItems = filteredItems.filter(
+      (item) => item.category_id === category.id
+    );
+    const children = childrenOf(category.id);
+
+    return (
+      <section
+        className={`mc-category-section mc-category-depth-${Math.min(depth, 2)}`}
+        id={`category-${category.slug}`}
+        key={category.id}
+      >
+        <div className="mc-category-heading">
+          <div>
+            <span className="mc-section-eyebrow">
+              {depth === 0 ? "FROM OUR KITCHEN" : "EXPLORE THE COLLECTION"}
+            </span>
+            <h2>{category.name}</h2>
+          </div>
+          <span className="mc-category-count">
+            {categoryItems.length}{" "}
+            {categoryItems.length === 1 ? "dish" : "dishes"}
+          </span>
+        </div>
+
+        {categoryItems.length > 0 && (
+          <div className="mc-food-grid">{categoryItems.map(renderItem)}</div>
+        )}
+
+        {children.map((child) => renderCategory(child, depth + 1))}
+      </section>
+    );
+  };
+
+  const rootCategories = childrenOf(null);
+  const categoriesToShow =
+    selectedCategory === "all"
+      ? rootCategories
+      : (() => {
+          const selected = categoryMap.get(selectedCategory);
+          if (!selected) return rootCategories;
+
+          let root = selected;
+          while (root.parent_id) {
+            const parent = categoryMap.get(root.parent_id);
+            if (!parent) break;
+            root = parent;
+          }
+
+          return [root];
+        })();
+
+  const unassignedItems = filteredItems.filter(
+    (item) => !item.category_id || !categoryMap.has(item.category_id)
+  );
+
+  return (
+    <main className="mc-menu">
+      <section className="mc-menu-hero">
+        <div className="mc-hero-ornament mc-hero-ornament-left" aria-hidden="true">
+          ❧
+        </div>
+        <div className="mc-hero-ornament mc-hero-ornament-right" aria-hidden="true">
+          ✧
+        </div>
+
+        <div className="mc-hero-content">
+          <span className="mc-hero-kicker">
+            <span aria-hidden="true">✦</span> WELCOME TO MATCHA CUISINE{" "}
+            <span aria-hidden="true">✦</span>
+          </span>
+
+          <h1>
+            A little taste of
+            <br />
+            <em>something lovely.</em>
+          </h1>
+
+          <p>
+            Discover your favourites, from cosy kitchen classics to seasonal
+            treats made for your next Bloxburg moment.
+          </p>
+
+          <a className="mc-hero-button" href="#menu-browse">
+            Explore the menu <span aria-hidden="true">↓</span>
+          </a>
+
+          <div className="mc-hero-note">
+            <span aria-hidden="true">❀</span>
+            <span>Made with care, served with a little matcha magic.</span>
+          </div>
+        </div>
+
+        <div className="mc-hero-seal" aria-label="Matcha Cuisine">
+          <span className="mc-seal-top">MATCHA</span>
+          <span className="mc-seal-icon" aria-hidden="true">
+            ♕
+          </span>
+          <span className="mc-seal-bottom">CUISINE</span>
+          <span className="mc-seal-star mc-seal-star-left" aria-hidden="true">
+            ✦
+          </span>
+          <span className="mc-seal-star mc-seal-star-right" aria-hidden="true">
+            ✦
+          </span>
+        </div>
+      </section>
+
+      <section className="mc-menu-body" id="menu-browse">
+        <div className="mc-menu-intro">
+          <div>
+            <span className="mc-section-eyebrow">THE MATCHA COLLECTION</span>
+            <h2>Find your favourite</h2>
+            <p>Browse the menu or search for something delicious.</p>
+          </div>
+          <div className="mc-menu-total">
+            <strong>{filteredItems.length}</strong>
+            <span>{filteredItems.length === 1 ? "menu item" : "menu items"}</span>
+          </div>
+        </div>
+
+        <div className="mc-menu-controls">
+          <label className="mc-search-box">
+            <span aria-hidden="true">⌕</span>
+            <span className="mc-visually-hidden">Search the menu</span>
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search dishes, treats, or descriptions..."
+            />
+            {search && (
+              <button
+                type="button"
+                className="mc-clear-search"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+              >
+                ×
+              </button>
+            )}
+          </label>
+
+          <label className="mc-season-toggle">
+            <input
+              type="checkbox"
+              checked={seasonalOnly}
+              onChange={(event) => setSeasonalOnly(event.target.checked)}
+            />
+            <span className="mc-toggle-track" aria-hidden="true">
+              <span />
+            </span>
+            <span>Seasonal treats only</span>
+          </label>
+        </div>
+
+        <div className="mc-category-nav" aria-label="Filter by menu category">
+          <button
+            type="button"
+            className={`mc-category-chip ${
+              selectedCategory === "all" ? "is-active" : ""
+            }`}
+            onClick={() => setSelectedCategory("all")}
+            aria-pressed={selectedCategory === "all"}
+          >
+            <span aria-hidden="true">✿</span> All menu
+          </button>
+
+          {sortedCategories.map((category) => (
+            <button
+              type="button"
+              className={`mc-category-chip ${
+                selectedCategory === category.id ? "is-active" : ""
+              }`}
+              key={category.id}
+              onClick={() => setSelectedCategory(category.id)}
+              aria-pressed={selectedCategory === category.id}
+            >
+              {category.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="mc-results-line">
+          <span>
+            {search || seasonalOnly || selectedCategory !== "all"
+              ? "YOUR MATCHA SELECTION"
+              : "EXPLORE ALL CATEGORIES"}
+          </span>
+          <span>{filteredItems.length} items to discover</span>
+        </div>
+
+        {filteredItems.length === 0 ? (
+          <div className="mc-empty-state">
+            <span aria-hidden="true">🍵</span>
+            <h3>No treats found just yet</h3>
+            <p>Try another search or clear your filters to see the full menu.</p>
+            <button
+              type="button"
+              className="mc-reset-button"
+              onClick={() => {
+                setSearch("");
+                setSelectedCategory("all");
+                setSeasonalOnly(false);
+              }}
+            >
+              Show the full menu
+            </button>
+          </div>
+        ) : (
+          <div className="mc-menu-results">
+            {categoriesToShow.map((category) => renderCategory(category))}
+
+            {unassignedItems.length > 0 && (
+              <section className="mc-category-section">
+                <div className="mc-category-heading">
+                  <div>
+                    <span className="mc-section-eyebrow">MORE TO LOVE</span>
+                    <h2>More treats</h2>
+                  </div>
+                </div>
+                <div className="mc-food-grid">
+                  {unassignedItems.map(renderItem)}
+                </div>
+              </section>
+            )}
+          </div>
+        )}
+
+        <div className="mc-menu-footnote">
+          <span aria-hidden="true">✧</span>
+          Prices are listed in Bloxburg cash (BBC). Seasonal item prices vary
+          depending on the time of year.
+          <span aria-hidden="true">✧</span>
+        </div>
+      </section>
+    </main>
+  );
+}
