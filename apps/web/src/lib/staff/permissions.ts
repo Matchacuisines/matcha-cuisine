@@ -240,7 +240,7 @@ export function hasPermission(
  * for verifying the actor's actual Discord roles on the server.
  */
 export function canManageOwnerAccess(
-  actor: VerifiedStaffAccess | null,
+  actor: VerifiedStaffAccess | if (!actor || !canAccessStaffSystem(actor)) return false;,
 ): boolean {
   if (!canAccessStaffSystem(actor)) return false;
 
@@ -252,7 +252,7 @@ export function canManageOwnerAccess(
  * permissions from other roles.
  */
 export function isOwner(
-  staff: VerifiedStaffAccess | null,
+  staff: VerifiedStaffAccess | if (!staff || !canAccessStaffSystem(staff)) return false;,
 ): boolean {
   if (!canAccessStaffSystem(staff)) return false;
 
