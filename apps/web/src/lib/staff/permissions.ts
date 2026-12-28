@@ -225,7 +225,7 @@ export function hasPermission(
   staff: VerifiedStaffAccess | null,
   permission: Permission,
 ): boolean {
-  if (!canAccessStaffSystem(staff)) return false;
+  if (!staff || !canAccessStaffSystem(staff)) return false;
 
   const roleKeys = getStaffRoleKeys(staff.discordRoleIds);
 
