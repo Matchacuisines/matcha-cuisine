@@ -23,26 +23,30 @@ export default function FoodCard({
   href = "/menu",
 }: FoodCardProps) {
   return (
-    <Link href={href} className="featured-food-link">
-      <article className={`food-card ${visualClass}`}>
-        <div className="food-card-visual">
-          {image ? (
-            <img src={image} alt={name} />
-          ) : (
-            <span aria-hidden="true">{emoji ?? "🍵"}</span>
-          )}
-          <span className="food-card-rank">{rank}</span>
-        </div>
+    <Link href={href} className="featured-food-card">
+      <div
+        className={`featured-food-visual ${visualClass}`}
+      >
+        {image ? (
+          <img src={image} alt={name} loading="lazy" />
+        ) : (
+          <span aria-hidden="true">{emoji ?? "🍵"}</span>
+        )}
 
-        <div className="food-card-content">
-          <span className="food-card-category">{category}</span>
-          <h3>{name}</h3>
-          <p>{description}</p>
-          <span className="food-card-link">
-            Explore menu <span aria-hidden="true">↗</span>
-          </span>
-        </div>
-      </article>
+        <span className="food-rank">{rank}</span>
+      </div>
+
+      <div className="featured-food-info">
+        <span className="food-category">{category}</span>
+
+        <h3>{name}</h3>
+
+        <p>{description}</p>
+
+        <span className="food-price">
+          Explore menu <span aria-hidden="true">↗</span>
+        </span>
+      </div>
     </Link>
   );
 }
