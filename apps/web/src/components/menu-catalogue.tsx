@@ -162,13 +162,14 @@ function selectSuggestion(item: MenuItem) {
     const term = search.trim().toLowerCase();
 
     return items.filter((item) => {
-      const matchesSearch =
-        !term ||
-        item.name.toLowerCase().includes(term) ||
-        (item.description ?? "").toLowerCase().includes(term) ||
-        (categoryMap.get(item.category_id ?? "")?.name ?? "")
-          .toLowerCase()
-          .includes(term);
+      const matchesSearch = selectedSuggestionId
+  ? item.id === selectedSuggestionId
+  : !term ||
+    item.name.toLowerCase().includes(term) ||
+    (item.description ?? "").toLowerCase().includes(term) ||
+    (categoryMap.get(item.category_id ?? "")?.name ?? "")
+      .toLowerCase()
+      .includes(term);
 
       const matchesCategory =
         !categoryAndDescendantIds ||
@@ -179,13 +180,14 @@ function selectSuggestion(item: MenuItem) {
 
       return matchesSearch && matchesCategory && matchesSeason;
     });
-  }, [
-    items,
-    search,
-    categoryMap,
-    categoryAndDescendantIds,
-    seasonalOnly,
-  ]);
+}, [
+  items,
+  search,
+  selectedSuggestionId,
+  categoryMap,
+  categoryAndDescendantIds,
+  seasonalOnly,
+]);
 
   const visibleCategories = useMemo(() => {
     const ids = new Set<string>();
