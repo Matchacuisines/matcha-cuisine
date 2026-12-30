@@ -50,6 +50,27 @@ export default function AccountPage() {
 
   useEffect(() => {
     let active = true;
+    const authError = new URLSearchParams(
+      window.location.search,
+    ).get("authError");
+
+    const authMessages: Record<string, string> = {
+      missing_code: "The sign-in link was incomplete. Please try signing in again.",
+      code_verifier: "Your sign-in session expired. Please try again.",
+      expired_code: "Your sign-in link expired. Please sign in again.",
+      exchange_failed: "We couldn't complete your Discord sign-in. Please try again.",
+      user_not_found: "We couldn't verify your account. Please sign in again.",
+      profile_creation_failed: "We couldn't set up your account. Please try again later.",
+      callback_exception: "Something went wrong during sign-in. Please try again.",
+    };
+
+    if (authError) {
+      setError(
+        authMessages[authError] ??
+          "Something went wrong during sign-in. Please try again.",
+      );
+      window.history.replaceState({}, "", window.location.pathname);
+    }
 
     async function loadAccount() {
       try {
