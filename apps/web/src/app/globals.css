@@ -1159,3 +1159,346 @@ main#main-content {
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================================
+   SITE HEADER — NAVIGATION & BRAND
+   ========================================================= */
+
+.site-header {
+  position: relative;
+  z-index: 100;
+  border-bottom: 1px solid var(--mc-border);
+  background: var(--mc-paper);
+}
+
+.announcement-bar {
+  display: flex;
+  min-height: 34px;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 16px;
+  background: var(--mc-forest);
+  color: #f5f2e6;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-align: center;
+}
+
+.announcement-sparkle {
+  color: #d5c18c;
+  font-size: 13px;
+}
+
+.header-inner {
+  display: grid;
+  width: min(100% - var(--mc-page-gutter) * 2, 1360px);
+  min-height: 82px;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 28px;
+  margin-inline: auto;
+}
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 11px;
+  color: var(--mc-forest);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--mc-jade-dark);
+}
+
+.brand-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  place-items: center;
+  border: 1px solid #dce5d2;
+  border-radius: 50%;
+  background: var(--mc-jade-soft);
+  color: var(--mc-jade-dark);
+}
+
+.brand-name {
+  font-family: var(--mc-font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.desktop-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 3vw, 42px);
+}
+
+.navigation-link {
+  position: relative;
+  padding-block: 9px;
+  color: #5f6b5e;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.navigation-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--mc-jade);
+  content: "";
+  transition: transform 180ms ease;
+}
+
+.navigation-link:hover {
+  color: var(--mc-forest);
+}
+
+.navigation-link:hover::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-action {
+  display: inline-flex;
+  min-height: 41px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: var(--mc-radius-pill);
+  color: var(--mc-forest);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.header-action:hover {
+  border-color: var(--mc-border);
+  background: #f3f4eb;
+  color: var(--mc-forest);
+}
+
+.header-account-action {
+  max-width: 190px;
+}
+
+.header-account-action span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-account-avatar {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  border: 1px solid var(--mc-border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cart-action {
+  border-color: var(--mc-border);
+  background: var(--mc-paper);
+}
+
+.mobile-menu-button,
+.mobile-navigation {
+  display: none;
+}
+
+/* =========================================================
+   HEADER — TABLET & MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+  }
+
+  .desktop-navigation {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+    min-height: 41px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius-pill);
+    background: var(--mc-paper);
+    color: var(--mc-forest);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .mobile-menu-button:hover {
+    background: var(--mc-jade-soft);
+  }
+
+  .mobile-menu-button svg {
+    transition: transform 180ms ease;
+  }
+
+  .mobile-menu-button .chevron-open {
+    transform: rotate(180deg);
+  }
+
+  .mobile-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px var(--mc-page-gutter) 20px;
+    border-top: 1px solid var(--mc-border);
+    background: var(--mc-paper);
+    animation: mc-fade-up 180ms ease both;
+  }
+
+  .mobile-navigation-link {
+    display: flex;
+    min-height: 47px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 11px 14px;
+    border-radius: var(--mc-radius-sm);
+    color: var(--mc-forest);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mobile-navigation-link:hover {
+    background: var(--mc-jade-soft);
+    color: var(--mc-forest);
+  }
+
+  .mobile-navigation-link span {
+    color: var(--mc-jade);
+  }
+}
+
+@media (max-width: 480px) {
+  .announcement-bar {
+    min-height: 31px;
+    gap: 7px;
+    font-size: 9px;
+    letter-spacing: 0.035em;
+  }
+
+  .header-inner {
+    min-height: 70px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 33px;
+    height: 33px;
+    flex-basis: 33px;
+  }
+
+  .brand-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand-name {
+    font-size: clamp(16px, 4.4vw, 19px);
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-account-action {
+    width: 37px;
+    min-width: 37px;
+    min-height: 37px;
+    padding: 5px;
+  }
+
+  .header-account-action > span {
+    display: none;
+  }
+
+  .header-account-avatar {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cart-action {
+    width: 37px;
+    min-width: 37px;
+    min-height: 37px;
+    padding: 5px;
+  }
+
+  .cart-action span {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    min-height: 37px;
+    gap: 4px;
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .mobile-menu-button svg {
+    width: 14px;
+  }
+}
+
+@media (max-width: 350px) {
+  .header-inner {
+    width: calc(100% - 24px);
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .header-actions {
+    gap: 3px;
+  }
+
+  .mobile-menu-button {
+    padding-inline: 7px;
+  }
+}
