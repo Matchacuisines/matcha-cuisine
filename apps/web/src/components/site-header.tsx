@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -179,15 +178,6 @@ export default function SiteHeader() {
               <span aria-hidden="true">↗</span>
             </Link>
           ))}
-
-          <Link
-            href="/account"
-            className="mobile-navigation-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            {authLoaded && user ? `My account · ${displayName}` : "Account"}
-            <span aria-hidden="true">↗</span>
-          </Link>
         </nav>
       )}
     </header>
