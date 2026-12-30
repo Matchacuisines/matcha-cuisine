@@ -49,26 +49,21 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Create a profile only if this customer doesn't already have one.
-    // Existing profile details will not be overwritten.
     const { error: profileError } = await supabase
       .from("profiles")
       .upsert(
-        { id: user.id },
         {
-          onConflict: "id",
-          ignoreDuplicates: true,
+          id: user.id,
+          discord_user_id: user.user_metadata?.provider_id ?? null,
         },
+        { onConflict: "id", ignoreDuplicates: true },
       );
 
     if (profileError) {
-      console.error("Failed to create customer profile:", profileError);
+      console.error("Profile creation failed:", profileError.message);
 
       return NextResponse.json(
-        {
-          stage: "callback_reached",
-          error: "profile_creation_failed",
-        },
+        { stage: "callback_reached", error: "profile_creation_failed" },
         { status: 500 },
       );
     }
