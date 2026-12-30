@@ -484,11 +484,13 @@ function selectSuggestion(item: MenuItem) {
       <button
         type="button"
         className="mc-clear-search"
-        onClick={() => {
-          setSearch("");
-          setSelectedSuggestionId(null);
-          setShowSuggestions(false);
-        }}
+onClick={() => {
+  setSearch("");
+  setSelectedSuggestionId(null);
+  setShowSuggestions(false);
+  setSelectedCategory("all");
+  setSeasonalOnly(false);
+}}
         aria-label="Clear search"
       >
         ×
