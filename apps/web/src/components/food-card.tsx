@@ -1,13 +1,15 @@
 
+import Link from "next/link";
+
 type FoodCardProps = {
   name: string;
   category: string;
   description: string;
   image?: string;
   emoji?: string;
-  price?: string;
-  rank?: string;
+  rank: string;
   visualClass?: string;
+  href?: string;
 };
 
 export default function FoodCard({
@@ -15,29 +17,32 @@ export default function FoodCard({
   category,
   description,
   image,
-  emoji = "🍵",
-  price,
+  emoji,
   rank,
   visualClass = "",
+  href = "/menu",
 }: FoodCardProps) {
   return (
-    <article className="featured-food-card">
-      <div className={`featured-food-visual ${visualClass}`.trim()}>
-        {image ? (
-          <img src={image} alt={name} loading="lazy" />
-        ) : (
-          <span aria-hidden="true">{emoji}</span>
-        )}
+    <Link href={href} className="featured-food-link">
+      <article className={`food-card ${visualClass}`}>
+        <div className="food-card-visual">
+          {image ? (
+            <img src={image} alt={name} />
+          ) : (
+            <span aria-hidden="true">{emoji ?? "🍵"}</span>
+          )}
+          <span className="food-card-rank">{rank}</span>
+        </div>
 
-        {rank && <span className="food-rank">{rank}</span>}
-      </div>
-
-      <div className="featured-food-info">
-        <span className="food-category">{category}</span>
-        <h3>{name}</h3>
-        <p>{description}</p>
-        {price && <p className="food-price">{price}</p>}
-      </div>
-    </article>
+        <div className="food-card-content">
+          <span className="food-card-category">{category}</span>
+          <h3>{name}</h3>
+          <p>{description}</p>
+          <span className="food-card-link">
+            Explore menu <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+      </article>
+    </Link>
   );
 }
