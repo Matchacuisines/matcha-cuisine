@@ -118,13 +118,22 @@ export default function AccountPage() {
     setSigningIn(true);
     setError("");
 
-const { error: signInError } = await supabase.auth.signInWithOAuth({
-  provider: "discord",
-  options: {
-    redirectTo: `${window.location.origin}/auth/callback`,
-    scopes: "identify",
-  },
-});
+    try {
+      const { error: signInError } =
+        await supabase.auth.signInWithOAuth({
+          provider: "discord",
+          options: {
+            redirectTo: `${window.location.origin}/auth/callback`,
+            scopes: "identify",
+          },
+        });
+
+      if (signInError) throw signInError;
+    } catch {
+      setError("We couldn't start Discord sign-in. Please try again.");
+      setSigningIn(false);
+    }
+  }
 
       if (signInError) throw signInError;
     } catch {
