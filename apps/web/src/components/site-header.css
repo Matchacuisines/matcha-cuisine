@@ -486,43 +486,60 @@
   }
 
   .site-header .header-inner {
-    width: calc(100% - 32px);
-    min-height: 72px;
-    gap: 10px;
-    padding-block: 11px;
+    width: calc(100% - 24px);
+    min-height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-block: 9px;
   }
 
   .site-header .brand {
-    gap: 8px;
+    min-width: 0;
+    gap: 7px;
   }
 
   .site-header .brand-icon {
-    width: 37px;
-    height: 37px;
-    flex-basis: 37px;
-    border-radius: 13px;
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 11px;
   }
 
   .site-header .brand-icon svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
 
   .site-header .brand-name {
-    max-width: 150px;
-    font-size: clamp(0.92rem, 4vw, 1.12rem);
+    max-width: 100%;
+    min-width: 0;
+    font-size: clamp(0.8rem, 3.8vw, 1rem);
     letter-spacing: -0.04em;
   }
 
   .site-header .header-actions {
-    gap: 6px;
+    min-width: 0;
+    gap: 5px;
   }
 
   .site-header .header-action {
-    min-height: 39px;
-    gap: 6px;
-    padding: 9px 11px;
-    font-size: 0.77rem;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    flex: 0 0 36px;
+    gap: 0;
+    padding: 0;
+  }
+
+  .site-header .header-action > span:not(.header-account-avatar) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .site-header .header-action svg {
@@ -531,30 +548,32 @@
   }
 
   .site-header .header-account-action {
-    max-width: 125px;
+    max-width: 36px;
   }
 
   .site-header .header-account-avatar {
     width: 22px;
     height: 22px;
-    flex-basis: 22px;
+    flex: 0 0 22px;
   }
 
   .site-header .mobile-menu-button {
-    min-height: 39px;
+    min-width: 0;
+    min-height: 36px;
     gap: 4px;
-    padding: 9px 10px;
-    font-size: 0.77rem;
+    padding: 8px 9px;
+    font-size: 0.74rem;
   }
 
   .site-header .mobile-menu-button svg {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
 
   .site-header .mobile-navigation {
-    right: 16px;
-    left: 16px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
     padding: 9px;
   }
 }
@@ -565,56 +584,57 @@
 
 @media (max-width: 390px) {
   .site-header .header-inner {
-    width: calc(100% - 24px);
-    gap: 7px;
+    width: calc(100% - 20px);
+    gap: 5px;
   }
 
   .site-header .brand {
-    gap: 6px;
+    gap: 5px;
   }
 
   .site-header .brand-icon {
-    width: 33px;
-    height: 33px;
-    flex-basis: 33px;
-    border-radius: 11px;
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    border-radius: 10px;
   }
 
   .site-header .brand-name {
-    max-width: 112px;
-    font-size: 0.88rem;
+    font-size: 0.8rem;
   }
 
   .site-header .header-actions {
-    gap: 5px;
+    gap: 4px;
   }
 
   .site-header .header-action {
-    min-height: 36px;
-    gap: 5px;
-    padding: 8px 9px;
-    font-size: 0.72rem;
+    width: 33px;
+    min-width: 33px;
+    height: 33px;
+    min-height: 33px;
+    flex-basis: 33px;
   }
 
   .site-header .header-account-action {
-    max-width: 100px;
+    max-width: 33px;
   }
 
   .site-header .header-account-avatar {
-    width: 20px;
-    height: 20px;
-    flex-basis: 20px;
+    width: 21px;
+    height: 21px;
+    flex-basis: 21px;
   }
 
   .site-header .mobile-menu-button {
-    min-height: 36px;
-    padding: 8px 9px;
-    font-size: 0.72rem;
+    min-height: 33px;
+    gap: 3px;
+    padding: 7px;
+    font-size: 0.68rem;
   }
 
   .site-header .mobile-menu-button svg {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
   }
 }
 
