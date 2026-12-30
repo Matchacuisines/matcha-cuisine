@@ -471,26 +471,99 @@ function selectSuggestion(item: MenuItem) {
         </div>
 
         <div className="mc-menu-controls">
-          <label className="mc-search-box">
-            <span aria-hidden="true">⌕</span>
-            <span className="mc-visually-hidden">Search the menu</span>
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search dishes, treats, or descriptions..."
-            />
-            {search && (
-              <button
-                type="button"
-                className="mc-clear-search"
-                onClick={() => setSearch("")}
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-            )}
-          </label>
+
+<div className="mc-search-autocomplete">
+  <label className="mc-search-box">
+    <span aria-hidden="true">⌕</span>
+    <span className="mc-visually-hidden">Search the menu</span>
+
+    <input
+      type="search"
+      value={search}
+      onFocus={() => setShowSuggestions(true)}
+      onChange={(event) => {
+        setSearch(event.target.value);
+        setSelectedSuggestionId(null);
+        setShowSuggestions(true);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setShowSuggestions(false);
+        }
+
+        if (event.key === "Enter" && searchSuggestions.length > 0) {
+          event.preventDefault();
+          selectSuggestion(searchSuggestions[0]);
+        }
+      }}
+      placeholder="Search dishes, treats, or descriptions..."
+      autoComplete="off"
+      aria-autocomplete="list"
+      aria-expanded={showSuggestions && searchSuggestions.length > 0}
+    />
+
+    {search && (
+      <button
+        type="button"
+        className="mc-clear-search"
+        onClick={() => {
+          setSearch("");
+          setSelectedSuggestionId(null);
+          setShowSuggestions(false);
+        }}
+        aria-label="Clear search"
+      >
+        ×
+      </button>
+    )}
+  </label>
+
+  {showSuggestions && searchSuggestions.length > 0 && (
+    <div
+      className="mc-search-suggestions"
+      role="listbox"
+      aria-label="Food suggestions"
+    >
+      {searchSuggestions.map((item) => (
+        <button
+          type="button"
+          key={item.id}
+          className="mc-search-suggestion"
+          role="option"
+          aria-selected={false}
+          onClick={() => selectSuggestion(item)}
+        >
+          {item.image_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={item.image_url} alt="" />
+          ) : (
+            <span
+              className="mc-suggestion-placeholder"
+              aria-hidden="true"
+            >
+              🍵
+            </span>
+          )}
+
+          <span className="mc-suggestion-copy">
+            <strong>{item.name}</strong>
+            {item.description && <small>{item.description}</small>}
+          </span>
+
+          <span className="mc-suggestion-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </button>
+      ))}
+    </div>
+  )}
+
+  {showSuggestions && search.trim() && searchSuggestions.length === 0 && (
+    <div className="mc-search-no-suggestions">
+      No matching food items found.
+    </div>
+  )}
+</div>
 
           <label className="mc-season-toggle">
             <input
