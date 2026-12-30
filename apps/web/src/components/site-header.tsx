@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ShoppingBag,
@@ -8,6 +9,8 @@ import {
   Leaf,
   ChevronDown,
 } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/client";
 
 const navigationLinks = [
   { label: "Home", href: "/" },
@@ -17,6 +20,49 @@ const navigationLinks = [
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [authLoaded, setAuthLoaded] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    let active = true;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
+      setUser(session?.user ?? null);
+      setAuthLoaded(true);
+    });
+
+    void supabase.auth.getUser().then(({ data, error }) => {
+      if (!active) return;
+
+      if (!error) {
+        setUser(data.user);
+      }
+
+      setAuthLoaded(true);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const metadata = user?.user_metadata;
+  const displayName =
+    metadata?.global_name ||
+    metadata?.full_name ||
+    metadata?.name ||
+    user?.email?.split("@")[0] ||
+    "My account";
+
+  const avatarUrl =
+    metadata?.avatar_url ||
+    metadata?.picture ||
+    null;
 
   return (
     <header className="site-header">
@@ -56,13 +102,44 @@ export default function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <Link href="/account" className="header-action">
-            <UserRound size={19} strokeWidth={1.7} aria-hidden="true" />
-            <span>Account</span>
+          <Link
+            href="/account"
+            className="header-action header-account-action"
+            aria-label={
+              authLoaded
+                ? user
+                  ? `Account for ${displayName}`
+                  : "Sign in to your account"
+                : "Account"
+            }
+            onClick={() => setMenuOpen(false)}
+          >
+            {user && avatarUrl ? (
+              <img
+                className="header-account-avatar"
+                src={avatarUrl}
+                alt=""
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <UserRound
+                size={19}
+                strokeWidth={1.7}
+                aria-hidden="true"
+              />
+            )}
+
+            <span>
+              {authLoaded && user ? displayName : "Account"}
+            </span>
           </Link>
 
           <Link href="/cart" className="header-action cart-action">
-            <ShoppingBag size={19} strokeWidth={1.7} aria-hidden="true" />
+            <ShoppingBag
+              size={19}
+              strokeWidth={1.7}
+              aria-hidden="true"
+            />
             <span>Cart</span>
           </Link>
 
@@ -101,6 +178,15 @@ export default function SiteHeader() {
               <span aria-hidden="true">↗</span>
             </Link>
           ))}
+
+          <Link
+            href="/account"
+            className="mobile-navigation-link"
+            onClick={() => setMenuOpen(false)}
+          >
+            {authLoaded && user ? `My account · ${displayName}` : "Account"}
+            <span aria-hidden="true">↗</span>
+          </Link>
         </nav>
       )}
     </header>
