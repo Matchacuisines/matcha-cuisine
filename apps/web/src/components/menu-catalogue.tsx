@@ -603,10 +603,12 @@ onClick={() => {
               type="button"
               className="mc-reset-button"
               onClick={() => {
-                setSearch("");
-                setSelectedCategory("all");
-                setSeasonalOnly(false);
-              }}
+  setSearch("");
+  setSelectedSuggestionId(null);
+  setShowSuggestions(false);
+  setSelectedCategory("all");
+  setSeasonalOnly(false);
+}}
             >
               Show the full menu
             </button>
