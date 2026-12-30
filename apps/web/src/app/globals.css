@@ -1623,6 +1623,7 @@ font-family: var(--font-heading);
   margin: 0 auto;
 }
 
+
 .welcome-cloud {
   position: absolute;
   z-index: -1;
@@ -1632,12 +1633,28 @@ font-family: var(--font-heading);
   background: rgb(255 255 255 / 48%);
   filter: blur(2px);
   pointer-events: none;
-  .welcome-cloud::before,
+}
+
+.welcome-cloud::before,
 .welcome-cloud::after {
   position: absolute;
   border-radius: 50%;
   background: inherit;
   content: "";
+}
+
+.welcome-cloud::before {
+  top: -35px;
+  left: 38px;
+  width: 105px;
+  height: 90px;
+}
+
+.welcome-cloud::after {
+  top: -22px;
+  right: 28px;
+  width: 82px;
+  height: 75px;
 }
 
 .welcome-cloud::before {
