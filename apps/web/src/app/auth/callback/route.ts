@@ -1,3 +1,4 @@
+
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,10 +14,12 @@ export async function GET(request: NextRequest) {
 
   try {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
 
-    if (error) {
-      const message = error.message.toLowerCase();
+    const { error: exchangeError } =
+      await supabase.auth.exchangeCodeForSession(code);
+
+    if (exchangeError) {
+      const message = exchangeError.message.toLowerCase();
 
       const reason = message.includes("code verifier")
         ? "code_verifier"
@@ -34,9 +37,43 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    return NextResponse.redirect(
-      new URL("/account", request.url),
-    );
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      return NextResponse.json(
+        { stage: "callback_reached", error: "user_not_found" },
+        { status: 401 },
+      );
+    }
+
+    // Create a profile only if this customer doesn't already have one.
+    // Existing profile details will not be overwritten.
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .upsert(
+        { id: user.id },
+        {
+          onConflict: "id",
+          ignoreDuplicates: true,
+        },
+      );
+
+    if (profileError) {
+      console.error("Failed to create customer profile:", profileError);
+
+      return NextResponse.json(
+        {
+          stage: "callback_reached",
+          error: "profile_creation_failed",
+        },
+        { status: 500 },
+      );
+    }
+
+    return NextResponse.redirect(new URL("/account", request.url));
   } catch {
     return NextResponse.json(
       {
