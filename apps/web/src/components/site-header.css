@@ -1,4 +1,3 @@
-
 /* =========================================================
    MATCHA CUISINE — SITE HEADER
    Balanced matcha luxury · Botanical details · Soft ivory
@@ -363,17 +362,16 @@
   position: absolute;
   z-index: var(--mc-z-dropdown, 200);
   top: calc(100% - 1px);
-  right: var(--mc-page-gutter, 22px);
-  left: var(--mc-page-gutter, 22px);
+  right: 12px;
+  left: 12px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  max-height: min(70vh, 480px);
+  gap: 3px;
+  max-height: min(70vh, 420px);
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 12px;
+  padding: 8px;
   border: 1px solid var(--mc-border, #e4e5d9);
-  border-top-color: rgb(36 60 44 / 5%);
   border-radius: 0 0 var(--mc-radius-lg, 26px)
     var(--mc-radius-lg, 26px);
   background: var(--mc-ivory, #fffdf7);
@@ -384,25 +382,45 @@
 
 .site-header .mobile-navigation-link {
   display: flex;
-  min-height: 48px;
+  min-height: 40px;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 12px 15px;
+  gap: 12px;
+  padding: 9px 12px;
   border: 1px solid transparent;
   border-radius: var(--mc-radius-md, 18px);
   background: transparent;
   color: var(--mc-forest, #243c2c);
   font-family: var(--mc-font-body, "Nunito", sans-serif);
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.35;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition:
     background var(--mc-transition-fast, 140ms ease),
-    border-color var(--mc-transition-fast, 140ms ease),
-    padding-left var(--mc-transition-fast, 140ms ease);
+    border-color var(--mc-transition-fast, 140ms ease);
+}
+
+.site-header .mobile-navigation-link:hover {
+  border-color: rgb(85 123 93 / 13%);
+  background: var(--mc-sage-light, #edf1e7);
+}
+
+.site-header .mobile-navigation-link:focus-visible {
+  outline: 2px solid var(--mc-gold, #b99a5f);
+  outline-offset: 1px;
+}
+
+.site-header .mobile-navigation-link > span {
+  flex: 0 0 auto;
+  color: var(--mc-jade, #557b5d);
+  font-size: 0.95rem;
+  transition: transform var(--mc-transition-fast, 140ms ease);
+}
+
+.site-header .mobile-navigation-link:hover > span {
+  transform: translate(2px, -2px);
 }
 
 .site-header .mobile-navigation-link:hover {
