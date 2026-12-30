@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import "./menu.css";
 import { createClient } from "../../lib/supabase/server";
@@ -22,23 +23,22 @@ type MenuItem = {
   category_id: string | null;
 };
 
+type ActiveSeason = "in_season" | "off_season";
+
 export default async function MenuPage() {
   const supabase = await createClient();
 
   const [
     { data: categories, error: categoryError },
     { data: items, error: itemError },
+    { data: seasonSetting, error: seasonError },
   ] = await Promise.all([
-  supabase
-  .from("site_settings")
-  .select("setting_value")
-  .eq("setting_key", "active_season")
-  .single(),
     supabase
       .from("menu_categories")
       .select("id, name, slug, parent_id, sort_order")
       .eq("is_active", true)
       .order("sort_order"),
+
     supabase
       .from("menu_items")
       .select(
@@ -47,10 +47,19 @@ export default async function MenuPage() {
       .eq("is_active", true)
       .order("sort_order")
       .order("name"),
+
+    supabase
+      .from("site_settings")
+      .select("setting_value")
+      .eq("setting_key", "active_season")
+      .maybeSingle(),
   ]);
 
-  if (categoryError || itemError) {
-    console.error("Menu loading error:", categoryError || itemError);
+  if (categoryError || itemError || seasonError) {
+    console.error(
+      "Menu loading error:",
+      categoryError || itemError || seasonError
+    );
 
     return (
       <main className="menu-page">
@@ -66,10 +75,16 @@ export default async function MenuPage() {
     );
   }
 
+  const activeSeason: ActiveSeason =
+    seasonSetting?.setting_value === "off_season"
+      ? "off_season"
+      : "in_season";
+
   return (
     <MenuCatalogue
       categories={(categories ?? []) as MenuCategory[]}
       items={(items ?? []) as MenuItem[]}
+      activeSeason={activeSeason}
     />
   );
 }
