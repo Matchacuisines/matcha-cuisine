@@ -1,0 +1,108 @@
+/* =========================================================
+   MATCHA CUISINE — SITE FOOTER
+   Botanical luxury · Forest green · Jade · Antique gold
+   ========================================================= */
+
+.site-footer {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  overflow: hidden;
+  padding: 30px var(--mc-page-gutter);
+  border-top: 1px solid rgb(217 198 154 / 28%);
+  background:
+    radial-gradient(
+      ellipse at 8% 0%,
+      rgb(85 123 93 / 20%),
+      transparent 42%
+    ),
+    linear-gradient(
+      125deg,
+      var(--mc-forest-deep),
+      var(--mc-forest) 58%,
+      #2d4834
+    );
+  color: var(--mc-ivory);
+}
+
+.site-footer::before {
+  position: absolute;
+  top: -42px;
+  right: 8%;
+  width: 110px;
+  height: 110px;
+  border: 1px solid rgb(217 198 154 / 15%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.site-footer::after {
+  position: absolute;
+  top: -24px;
+  right: calc(8% + 22px);
+  width: 65px;
+  height: 65px;
+  border: 1px solid rgb(217 198 154 / 12%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.site-footer p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--mc-font-body);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.site-footer p:first-child {
+  color: var(--mc-ivory);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+.site-footer p:last-child {
+  color: var(--mc-gold-light);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+
+@media (max-width: 560px) {
+  .site-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding-block: 25px;
+    text-align: center;
+  }
+
+  .site-footer p:first-child {
+    font-size: 0.8rem;
+  }
+
+  .site-footer p:last-child {
+    font-size: 0.7rem;
+  }
+
+  .site-footer::before {
+    right: -28px;
+  }
+
+  .site-footer::after {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer {
+    scroll-behavior: auto;
+  }
+}
