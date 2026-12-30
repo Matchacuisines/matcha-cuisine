@@ -1,4 +1,3 @@
-
 /* ==================================================
    MATCHA CUISINE — MENU
    Cute Luxury × Matcha Botanical × Jade & Cream
@@ -1194,5 +1193,125 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* MENU SEARCH AUTOCOMPLETE */
+
+.mc-search-autocomplete {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
+.mc-search-autocomplete .mc-search-box {
+  width: 100%;
+}
+
+.mc-search-suggestions,
+.mc-search-no-suggestions {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--menu-line);
+  border-radius: 16px;
+  background: var(--menu-paper);
+  box-shadow: 0 14px 35px rgb(36 60 44 / 14%);
+}
+
+.mc-search-suggestions {
+  max-height: 360px;
+}
+
+.mc-search-suggestion {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 0;
+  border-radius: 11px;
+  color: var(--menu-ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mc-search-suggestion:hover,
+.mc-search-suggestion:focus-visible {
+  background: var(--menu-jade-light);
+}
+
+.mc-search-suggestion > img,
+.mc-suggestion-placeholder {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--menu-cream);
+}
+
+.mc-search-suggestion > img {
+  object-fit: cover;
+}
+
+.mc-suggestion-placeholder {
+  font-size: 22px;
+}
+
+.mc-suggestion-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mc-suggestion-copy strong {
+  overflow: hidden;
+  color: var(--menu-forest);
+  font-size: 12px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-suggestion-copy small {
+  overflow: hidden;
+  color: var(--menu-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-suggestion-arrow {
+  flex: 0 0 auto;
+  color: var(--menu-jade);
+  font-size: 17px;
+}
+
+.mc-search-no-suggestions {
+  padding: 18px;
+  color: var(--menu-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .mc-search-autocomplete {
+    width: 100%;
+    flex: initial;
+  }
+
+  .mc-search-suggestions {
+    max-height: 300px;
   }
 }
