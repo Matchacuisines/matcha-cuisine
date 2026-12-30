@@ -2,14 +2,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
+function accountError(request: NextRequest, reason: string) {
+  const url = new URL("/account", request.url);
+  url.searchParams.set("authError", reason);
+  return NextResponse.redirect(url);
+}
+
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
 
   if (!code) {
-    return NextResponse.json(
-      { stage: "callback_reached", error: "missing_code" },
-      { status: 400 },
-    );
+    return accountError(request, "missing_code");
   }
 
   try {
@@ -27,14 +30,7 @@ export async function GET(request: NextRequest) {
           ? "expired_code"
           : "exchange_failed";
 
-      return NextResponse.json(
-        {
-          stage: "callback_reached",
-          error: reason,
-          origin: request.nextUrl.origin,
-        },
-        { status: 400 },
-      );
+      return accountError(request, reason);
     }
 
     const {
@@ -43,10 +39,7 @@ export async function GET(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     if (userError || !user) {
-      return NextResponse.json(
-        { stage: "callback_reached", error: "user_not_found" },
-        { status: 401 },
-      );
+      return accountError(request, "user_not_found");
     }
 
     const { error: profileError } = await supabase
@@ -54,29 +47,23 @@ export async function GET(request: NextRequest) {
       .upsert(
         {
           id: user.id,
-          discord_user_id: user.user_metadata?.provider_id ?? null,
+          discord_user_id:
+            user.user_metadata?.provider_id ?? null,
         },
         { onConflict: "id", ignoreDuplicates: true },
       );
 
     if (profileError) {
-      console.error("Profile creation failed:", profileError.message);
-
-      return NextResponse.json(
-        { stage: "callback_reached", error: "profile_creation_failed" },
-        { status: 500 },
+      console.error(
+        "Profile creation failed:",
+        profileError.message,
       );
+      return accountError(request, "profile_creation_failed");
     }
 
     return NextResponse.redirect(new URL("/account", request.url));
-  } catch {
-    return NextResponse.json(
-      {
-        stage: "callback_reached",
-        error: "callback_exception",
-        origin: request.nextUrl.origin,
-      },
-      { status: 500 },
-    );
+  } catch (error) {
+    console.error("Authentication callback failed:", error);
+    return accountError(request, "callback_exception");
   }
 }
