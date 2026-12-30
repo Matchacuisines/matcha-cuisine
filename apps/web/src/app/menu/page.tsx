@@ -45,6 +45,7 @@ export default async function MenuPage() {
         "id, name, description, image_url, in_season_price, off_season_price, is_seasonal, category_id"
       )
       .eq("is_active", true)
+      .eq("is_available", true)
       .order("sort_order")
       .order("name"),
 
@@ -55,18 +56,26 @@ export default async function MenuPage() {
       .maybeSingle(),
   ]);
 
-  if (categoryError || itemError || seasonError) {
-    console.error(
-      "Menu loading error:",
-      categoryError || itemError || seasonError
-    );
+  if (categoryError) {
+    console.error("Menu categories query failed:", categoryError);
+  }
+
+  if (seasonError) {
+    console.error("Active season query failed:", seasonError);
+  }
+
+  if (itemError) {
+    console.error("Menu items query failed:", itemError);
 
     return (
       <main className="menu-page">
         <section className="menu-error">
           <span className="menu-kicker">MATCHA CUISINE</span>
-          <h1>Our kitchen is taking a little break.</h1>
-          <p>Please come back soon to explore our menu.</p>
+          <h1>Our menu is temporarily unavailable.</h1>
+          <p>
+            Please try again shortly. We're working on getting the menu
+            back for you.
+          </p>
           <Link href="/" className="menu-button">
             Back home
           </Link>
@@ -76,13 +85,15 @@ export default async function MenuPage() {
   }
 
   const activeSeason: ActiveSeason =
-    seasonSetting?.setting_value === "off_season"
+    !seasonError && seasonSetting?.setting_value === "off_season"
       ? "off_season"
       : "in_season";
 
   return (
     <MenuCatalogue
-      categories={(categories ?? []) as MenuCategory[]}
+      categories={
+        categoryError ? [] : ((categories ?? []) as MenuCategory[])
+      }
       items={(items ?? []) as MenuItem[]}
       activeSeason={activeSeason}
     />
