@@ -1,7 +1,7 @@
+
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
-import "./globals.css";
 import "./footer.css";
 
 export const metadata: Metadata = {
@@ -26,11 +26,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-<body>
-  <a className="skip-link" href="#main-content">
-    Skip to main content
-  </a>
-  <SiteHeader />
+      <body>
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <SiteHeader />
         <main id="main-content">{children}</main>
         <footer className="site-footer">
           <p>Made with a little matcha magic 🍵</p>
