@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   ShoppingBag,
@@ -19,9 +21,17 @@ const navigationLinks = [
 ];
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authLoaded, setAuthLoaded] = useState(false);
+
+  const currentPage =
+    navigationLinks.find(
+      (link) =>
+        pathname === link.href ||
+        (link.href !== "/" && pathname.startsWith(`${link.href}/`))
+    )?.label ?? "Menu";
 
   useEffect(() => {
     const supabase = createClient();
@@ -146,12 +156,14 @@ export default function SiteHeader() {
           <button
             type="button"
             className="mobile-menu-button"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-label={
+              menuOpen ? "Close navigation" : "Open navigation"
+            }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <span>{menuOpen ? "Close" : "Menu"}</span>
+            <span>{menuOpen ? "Close" : currentPage}</span>
             <ChevronDown
               size={16}
               className={menuOpen ? "chevron-open" : ""}
