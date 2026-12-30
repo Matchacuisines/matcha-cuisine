@@ -110,9 +110,15 @@ export default function AccountPage() {
             });
           }
         }
-      } catch {
+    } catch {
         if (active) {
-          setError("We couldn't load your account. Please refresh and try again.");
+          const currentAuthError = new URLSearchParams(
+            window.location.search,
+          ).get("authError");
+
+          if (!currentAuthError) {
+            setError("We couldn't load your account. Please refresh and try again.");
+          }
         }
       } finally {
         if (active) setLoading(false);
