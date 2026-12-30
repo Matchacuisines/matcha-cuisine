@@ -240,6 +240,43 @@ font-family: var(--font-heading);
   transition: color 180ms ease;
 }
 
+.header-account-action {
+  min-width: 0;
+  max-width: 190px;
+}
+
+.header-account-action > span {
+  overflow: hidden;
+  max-width: 140px;
+  text-overflow: ellipsis;
+}
+
+.header-account-avatar {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 1px solid #dce4d3;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--sage-light);
+}
+
+@media (max-width: 480px) {
+  .header-account-action {
+    max-width: 100px;
+  }
+
+  .header-account-action > span {
+    max-width: 90px;
+  }
+
+  .header-account-avatar {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+  }
+}
+
 .header-action:hover {
   color: var(--gold);
 }
