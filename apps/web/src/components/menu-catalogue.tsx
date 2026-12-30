@@ -158,6 +158,28 @@ function selectSuggestion(item: MenuItem) {
   setSeasonalOnly(false);
 }
 
+const searchSuggestions = useMemo(() => {
+  const term = search.trim().toLowerCase();
+
+  if (!term || selectedSuggestionId) return [];
+
+  return items
+    .filter(
+      (item) =>
+        item.name.toLowerCase().includes(term) ||
+        (item.description ?? "").toLowerCase().includes(term),
+    )
+    .slice(0, 6);
+}, [items, search, selectedSuggestionId]);
+
+function selectSuggestion(item: MenuItem) {
+  setSearch(item.name);
+  setSelectedSuggestionId(item.id);
+  setShowSuggestions(false);
+  setSelectedCategory("all");
+  setSeasonalOnly(false);
+}
+
   const filteredItems = useMemo(() => {
     const term = search.trim().toLowerCase();
 
