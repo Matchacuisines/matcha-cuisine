@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
+import "./site-header.css";
 
 const navigationLinks = [
   { label: "Home", href: "/" },
