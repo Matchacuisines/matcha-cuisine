@@ -1,5 +1,6 @@
 import { ArrowDownRight, Leaf } from "lucide-react";
 import FoodCard from "../components/food-card";
+import "./page.css";
 
 export default function HomePage() {
   return (
