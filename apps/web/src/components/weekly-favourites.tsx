@@ -8,9 +8,10 @@ type MenuItem = {
   description: string | null;
   image_url: string | null;
   category_id: string | null;
+  sort_order: number;
 };
 
-type OrderRow = {
+type OrderItem = {
   menu_item_id: string | null;
   item_name: string;
   quantity: number;
@@ -26,7 +27,9 @@ export default async function WeeklyFavourites() {
     await Promise.all([
       supabase
         .from("menu_items")
-        .select("id, name, description, image_url, category_id")
+        .select(
+          "id, name, description, image_url, category_id, sort_order"
+        )
         .eq("is_active", true)
         .eq("is_available", true)
         .order("sort_order")
@@ -45,7 +48,10 @@ export default async function WeeklyFavourites() {
     ]);
 
   if (itemsResult.error) {
-    console.error("Weekly favourites menu query failed:", itemsResult.error);
+    console.error(
+      "Weekly favourites menu query failed:",
+      itemsResult.error
+    );
     return null;
   }
 
@@ -57,10 +63,14 @@ export default async function WeeklyFavourites() {
   }
 
   if (ordersResult.error) {
-    console.error("Weekly favourites orders query failed:", ordersResult.error);
+    console.error(
+      "Weekly favourites orders query failed:",
+      ordersResult.error
+    );
   }
 
   const items = (itemsResult.data ?? []) as MenuItem[];
+
   const categories = new Map(
     (categoriesResult.data ?? []).map((category) => [
       category.id,
@@ -72,7 +82,7 @@ export default async function WeeklyFavourites() {
   const totals = new Map<string, number>();
 
   if (!ordersResult.error) {
-    for (const row of (ordersResult.data ?? []) as unknown as OrderRow[]) {
+    for (const row of (ordersResult.data ?? []) as unknown as OrderItem[]) {
       const order = Array.isArray(row.orders)
         ? row.orders[0]
         : row.orders;
@@ -88,17 +98,17 @@ export default async function WeeklyFavourites() {
         continue;
       }
 
-      const matchingItem = items.find(
-        (item) =>
-          item.id === row.menu_item_id ||
-          item.name.toLowerCase() === row.item_name.toLowerCase()
+      const item = items.find(
+        (menuItem) =>
+          menuItem.id === row.menu_item_id ||
+          menuItem.name.toLowerCase() === row.item_name.toLowerCase()
       );
 
-      if (!matchingItem) continue;
+      if (!item) continue;
 
       totals.set(
-        matchingItem.id,
-        (totals.get(matchingItem.id) ?? 0) +
+        item.id,
+        (totals.get(item.id) ?? 0) +
           Math.max(0, Number(row.quantity) || 0)
       );
     }
