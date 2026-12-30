@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
+import "./globals.css";
+import "./footer.css";
 
 export const metadata: Metadata = {
   title: {
