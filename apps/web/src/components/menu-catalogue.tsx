@@ -49,9 +49,11 @@ export default function MenuCatalogue({
   activeSeason,
 }: MenuCatalogueProps) {
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [seasonalOnly, setSeasonalOnly] = useState(false);
-  const [cartMessage, setCartMessage] = useState("");
+const [selectedSuggestionId, setSelectedSuggestionId] = useState<string | null>(null);
+const [showSuggestions, setShowSuggestions] = useState(false);
+const [selectedCategory, setSelectedCategory] = useState("all");
+const [seasonalOnly, setSeasonalOnly] = useState(false);
+const [cartMessage, setCartMessage] = useState("");
 
   function addToCart(item: MenuItem) {
     const price =
@@ -133,6 +135,28 @@ export default function MenuCatalogue({
       ? null
       : new Set(collect(selectedCategory));
   }, [selectedCategory, sortedCategories]);
+
+const searchSuggestions = useMemo(() => {
+  const term = search.trim().toLowerCase();
+
+  if (!term || selectedSuggestionId) return [];
+
+  return items
+    .filter(
+      (item) =>
+        item.name.toLowerCase().includes(term) ||
+        (item.description ?? "").toLowerCase().includes(term),
+    )
+    .slice(0, 6);
+}, [items, search, selectedSuggestionId]);
+
+function selectSuggestion(item: MenuItem) {
+  setSearch(item.name);
+  setSelectedSuggestionId(item.id);
+  setShowSuggestions(false);
+  setSelectedCategory("all");
+  setSeasonalOnly(false);
+}
 
   const filteredItems = useMemo(() => {
     const term = search.trim().toLowerCase();
