@@ -29,6 +29,11 @@ export default async function MenuPage() {
     { data: categories, error: categoryError },
     { data: items, error: itemError },
   ] = await Promise.all([
+  supabase
+  .from("site_settings")
+  .select("setting_value")
+  .eq("setting_key", "active_season")
+  .single(),
     supabase
       .from("menu_categories")
       .select("id, name, slug, parent_id, sort_order")
