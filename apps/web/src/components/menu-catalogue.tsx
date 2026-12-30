@@ -1,7 +1,8 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
+
+type ActiveSeason = "in_season" | "off_season";
 
 type MenuCategory = {
   id: string;
@@ -22,10 +23,22 @@ type MenuItem = {
   category_id: string | null;
 };
 
+type CartItem = {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+  image_url?: string | null;
+  is_seasonal?: boolean;
+};
+
 type MenuCatalogueProps = {
   categories: MenuCategory[];
   items: MenuItem[];
+  activeSeason: ActiveSeason;
 };
+
+const CART_KEY = "matcha-cuisine-cart";
 
 const formatPrice = (price: number) =>
   `${Number(price).toLocaleString("en-US")} BBC`;
@@ -33,19 +46,76 @@ const formatPrice = (price: number) =>
 export default function MenuCatalogue({
   categories,
   items,
+  activeSeason,
 }: MenuCatalogueProps) {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [seasonalOnly, setSeasonalOnly] = useState(false);
+  const [cartMessage, setCartMessage] = useState("");
+
+  function addToCart(item: MenuItem) {
+    const price =
+      item.is_seasonal && activeSeason === "off_season"
+        ? item.off_season_price
+        : item.in_season_price;
+
+    try {
+      const storedCart = localStorage.getItem(CART_KEY);
+      let cart: CartItem[] = [];
+
+      if (storedCart) {
+        const parsed: unknown = JSON.parse(storedCart);
+
+        if (Array.isArray(parsed)) {
+          cart = parsed.filter(
+            (entry): entry is CartItem =>
+              entry !== null &&
+              typeof entry === "object" &&
+              typeof entry.id === "string" &&
+              typeof entry.name === "string" &&
+              typeof entry.price === "number" &&
+              typeof entry.quantity === "number",
+          );
+        }
+      }
+
+      const existingItem = cart.find((entry) => entry.id === item.id);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+        existingItem.price = price;
+        existingItem.name = item.name;
+        existingItem.image_url = item.image_url;
+        existingItem.is_seasonal = item.is_seasonal;
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.name,
+          price,
+          quantity: 1,
+          image_url: item.image_url,
+          is_seasonal: item.is_seasonal,
+        });
+      }
+
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      window.dispatchEvent(new Event("matcha-cart-updated"));
+      setCartMessage(`${item.name} added to your basket.`);
+    } catch {
+      setCartMessage(
+        "Your basket could not be updated. Please check your browser settings and try again.",
+      );
+    }
+  }
 
   const sortedCategories = useMemo(
     () => [...categories].sort((a, b) => a.sort_order - b.sort_order),
-    [categories]
+    [categories],
   );
 
   const categoryMap = useMemo(
     () => new Map(sortedCategories.map((category) => [category.id, category])),
-    [sortedCategories]
+    [sortedCategories],
   );
 
   const childrenOf = (parentId: string | null) =>
@@ -93,11 +163,6 @@ export default function MenuCatalogue({
     seasonalOnly,
   ]);
 
-  const visibleItemIds = useMemo(
-    () => new Set(filteredItems.map((item) => item.id)),
-    [filteredItems]
-  );
-
   const visibleCategories = useMemo(() => {
     const ids = new Set<string>();
 
@@ -117,69 +182,107 @@ export default function MenuCatalogue({
     return ids;
   }, [filteredItems, categoryMap]);
 
-  const renderItem = (item: MenuItem) => (
-    <article className="mc-food-card" key={item.id}>
-      <div className="mc-food-image-wrap">
-        {item.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="mc-food-image"
-            src={item.image_url}
-            alt={item.name}
-            loading="lazy"
-          />
-        ) : (
-          <div className="mc-food-placeholder" aria-label="No food image available">
-            <span aria-hidden="true">🍵</span>
-            <small>Made with matcha love</small>
-          </div>
-        )}
+  const renderItem = (item: MenuItem) => {
+    const currentPrice =
+      item.is_seasonal && activeSeason === "off_season"
+        ? item.off_season_price
+        : item.in_season_price;
 
-        {item.is_seasonal && (
-          <span className="mc-seasonal-badge">✦ Seasonal</span>
-        )}
-      </div>
-
-      <div className="mc-food-details">
-        <div className="mc-food-heading-row">
-          <h3>{item.name}</h3>
-          <span className="mc-food-sparkle" aria-hidden="true">
-            ✧
-          </span>
-        </div>
-
-        {item.description && (
-          <p className="mc-food-description">{item.description}</p>
-        )}
-
-        <div className="mc-food-price-area">
-          {item.is_seasonal ? (
-            <>
-              <div className="mc-price-line">
-                <span>In season</span>
-                <strong>{formatPrice(item.in_season_price)}</strong>
-              </div>
-              <div className="mc-price-line mc-price-off-season">
-                <span>Off season</span>
-                <strong>{formatPrice(item.off_season_price)}</strong>
-              </div>
-            </>
+    return (
+      <article className="mc-food-card" key={item.id}>
+        <div className="mc-food-image-wrap">
+          {item.image_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className="mc-food-image"
+              src={item.image_url}
+              alt={item.name}
+              loading="lazy"
+            />
           ) : (
-            <div className="mc-price-line mc-price-current">
-              <span>Menu price</span>
-              <strong>{formatPrice(item.in_season_price)}</strong>
+            <div
+              className="mc-food-placeholder"
+              aria-label="No food image available"
+            >
+              <span aria-hidden="true">🍵</span>
+              <small>Made with matcha love</small>
             </div>
           )}
+
+          {item.is_seasonal && (
+            <span className="mc-seasonal-badge">✦ Seasonal</span>
+          )}
         </div>
-      </div>
-    </article>
-  );
+
+        <div className="mc-food-details">
+          <div className="mc-food-heading-row">
+            <h3>{item.name}</h3>
+            <span className="mc-food-sparkle" aria-hidden="true">
+              ✧
+            </span>
+          </div>
+
+          {item.description && (
+            <p className="mc-food-description">{item.description}</p>
+          )}
+
+          <div className="mc-food-price-area">
+            {item.is_seasonal ? (
+              <>
+                <div
+                  className={`mc-price-line ${
+                    activeSeason === "in_season" ? "mc-price-current" : ""
+                  }`}
+                >
+                  <span>
+                    In season
+                    {activeSeason === "in_season" ? " · Active" : ""}
+                  </span>
+                  <strong>{formatPrice(item.in_season_price)}</strong>
+                </div>
+
+                <div
+                  className={`mc-price-line ${
+                    activeSeason === "off_season"
+                      ? "mc-price-current"
+                      : "mc-price-off-season"
+                  }`}
+                >
+                  <span>
+                    Off season
+                    {activeSeason === "off_season" ? " · Active" : ""}
+                  </span>
+                  <strong>{formatPrice(item.off_season_price)}</strong>
+                </div>
+              </>
+            ) : (
+              <div className="mc-price-line mc-price-current">
+                <span>Menu price</span>
+                <strong>{formatPrice(item.in_season_price)}</strong>
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="mc-reset-button"
+              onClick={() => addToCart(item)}
+              aria-label={`Add ${item.name} to your basket for ${formatPrice(
+                currentPrice,
+              )}`}
+            >
+              Add to basket · {formatPrice(currentPrice)}
+            </button>
+          </div>
+        </div>
+      </article>
+    );
+  };
 
   const renderCategory = (category: MenuCategory, depth = 0) => {
     if (!visibleCategories.has(category.id)) return null;
 
     const categoryItems = filteredItems.filter(
-      (item) => item.category_id === category.id
+      (item) => item.category_id === category.id,
     );
     const children = childrenOf(category.id);
 
@@ -220,6 +323,7 @@ export default function MenuCatalogue({
           if (!selected) return rootCategories;
 
           let root = selected;
+
           while (root.parent_id) {
             const parent = categoryMap.get(root.parent_id);
             if (!parent) break;
@@ -230,16 +334,28 @@ export default function MenuCatalogue({
         })();
 
   const unassignedItems = filteredItems.filter(
-    (item) => !item.category_id || !categoryMap.has(item.category_id)
+    (item) => !item.category_id || !categoryMap.has(item.category_id),
   );
 
   return (
     <main className="mc-menu">
+      {cartMessage && (
+        <p role="status" aria-live="polite">
+          {cartMessage}
+        </p>
+      )}
+
       <section className="mc-menu-hero">
-        <div className="mc-hero-ornament mc-hero-ornament-left" aria-hidden="true">
+        <div
+          className="mc-hero-ornament mc-hero-ornament-left"
+          aria-hidden="true"
+        >
           ❧
         </div>
-        <div className="mc-hero-ornament mc-hero-ornament-right" aria-hidden="true">
+        <div
+          className="mc-hero-ornament mc-hero-ornament-right"
+          aria-hidden="true"
+        >
           ✧
         </div>
 
@@ -276,10 +392,16 @@ export default function MenuCatalogue({
             ♕
           </span>
           <span className="mc-seal-bottom">CUISINE</span>
-          <span className="mc-seal-star mc-seal-star-left" aria-hidden="true">
+          <span
+            className="mc-seal-star mc-seal-star-left"
+            aria-hidden="true"
+          >
             ✦
           </span>
-          <span className="mc-seal-star mc-seal-star-right" aria-hidden="true">
+          <span
+            className="mc-seal-star mc-seal-star-right"
+            aria-hidden="true"
+          >
             ✦
           </span>
         </div>
@@ -294,7 +416,9 @@ export default function MenuCatalogue({
           </div>
           <div className="mc-menu-total">
             <strong>{filteredItems.length}</strong>
-            <span>{filteredItems.length === 1 ? "menu item" : "menu items"}</span>
+            <span>
+              {filteredItems.length === 1 ? "menu item" : "menu items"}
+            </span>
           </div>
         </div>
 
