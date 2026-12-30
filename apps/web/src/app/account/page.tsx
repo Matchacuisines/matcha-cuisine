@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
+import "./account.css";
 
 type Profile = {
   preferred_display_name: string;
