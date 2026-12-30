@@ -135,13 +135,6 @@ export default function AccountPage() {
     }
   }
 
-      if (signInError) throw signInError;
-    } catch {
-      setError("We couldn't start Discord sign-in. Please try again.");
-      setSigningIn(false);
-    }
-  }
-
   function updateProfile<K extends keyof Profile>(
     key: K,
     value: Profile[K],
