@@ -418,9 +418,18 @@ function selectSuggestion(item: MenuItem) {
             treats made for your next Bloxburg moment.
           </p>
 
-          <a className="mc-hero-button" href="#menu-browse">
-            Explore the menu <span aria-hidden="true">↓</span>
-          </a>
+<div className="mc-hero-actions">
+  <a className="mc-hero-button" href="#menu-browse">
+    Explore Menu <span aria-hidden="true">↓</span>
+  </a>
+
+  <a
+    className="mc-hero-button mc-hero-button-secondary"
+    href="/mystery-boxes"
+  >
+    Explore Mystery Boxes <span aria-hidden="true">↗</span>
+  </a>
+</div>
 
           <div className="mc-hero-note">
             <span aria-hidden="true">❀</span>
