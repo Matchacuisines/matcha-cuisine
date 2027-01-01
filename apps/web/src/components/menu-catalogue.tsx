@@ -664,7 +664,20 @@ onClick={() => {
           depending on the time of year.
           <span aria-hidden="true">✧</span>
         </div>
+
       </section>
+
+      {showBackToTop && (
+        <button
+          type="button"
+          className="mc-back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          ↑
+        </button>
+      )}
     </main>
   );
 }
