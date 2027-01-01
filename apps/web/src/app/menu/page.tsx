@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import "./menu.css";
 import { createClient } from "../../lib/supabase/server";
@@ -117,9 +116,9 @@ export default async function MenuPage() {
   }
 
   const activeSeason: ActiveSeason =
-    !seasonError && seasonSetting?.setting_value === "off_season"
-      ? "off_season"
-      : "in_season";
+    seasonSetting?.setting_value === "in_season"
+      ? "in_season"
+      : "off_season";
 
   const mysteryBoxes = !boxesError
     ? ((boxes ?? []) as MysteryBox[])
