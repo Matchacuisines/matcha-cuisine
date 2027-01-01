@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./menu.css";
 import { createClient } from "../../lib/supabase/server";
 import MenuCatalogue from "../../components/menu-catalogue";
+import MysteryBoxesMenuSection from "../../components/mystery-boxes-menu-section";
 
 type MenuCategory = {
   id: string;
@@ -23,6 +24,23 @@ type MenuItem = {
   category_id: string | null;
 };
 
+type MysteryBox = {
+  id: string;
+  name: string;
+  description: string | null;
+  price_bbc: number;
+  is_seasonal: boolean;
+  sort_order: number;
+};
+
+type MysteryBoxItem = {
+  id: string;
+  mystery_box_id: string;
+  item_name: string | null;
+  quantity: number;
+  item_type: string;
+};
+
 type ActiveSeason = "in_season" | "off_season";
 
 export default async function MenuPage() {
@@ -32,6 +50,7 @@ export default async function MenuPage() {
     { data: categories, error: categoryError },
     { data: items, error: itemError },
     { data: seasonSetting, error: seasonError },
+    { data: boxes, error: boxesError },
   ] = await Promise.all([
     supabase
       .from("menu_categories")
@@ -54,6 +73,15 @@ export default async function MenuPage() {
       .select("setting_value")
       .eq("setting_key", "active_season")
       .maybeSingle(),
+
+    supabase
+      .from("mystery_boxes")
+      .select(
+        "id, name, description, price_bbc, is_seasonal, sort_order"
+      )
+      .eq("is_active", true)
+      .order("sort_order")
+      .order("name"),
   ]);
 
   if (categoryError) {
@@ -62,6 +90,10 @@ export default async function MenuPage() {
 
   if (seasonError) {
     console.error("Active season query failed:", seasonError);
+  }
+
+  if (boxesError) {
+    console.error("Mystery boxes query failed:", boxesError);
   }
 
   if (itemError) {
@@ -89,13 +121,43 @@ export default async function MenuPage() {
       ? "off_season"
       : "in_season";
 
+  const mysteryBoxes = !boxesError
+    ? ((boxes ?? []) as MysteryBox[])
+    : [];
+
+  let mysteryBoxItems: MysteryBoxItem[] = [];
+
+  if (mysteryBoxes.length > 0) {
+    const { data, error } = await supabase
+      .from("mystery_box_items")
+      .select("id, mystery_box_id, item_name, quantity, item_type")
+      .in(
+        "mystery_box_id",
+        mysteryBoxes.map((box) => box.id)
+      )
+      .order("item_name");
+
+    if (error) {
+      console.error("Mystery box contents query failed:", error);
+    } else {
+      mysteryBoxItems = (data ?? []) as MysteryBoxItem[];
+    }
+  }
+
   return (
-    <MenuCatalogue
-      categories={
-        categoryError ? [] : ((categories ?? []) as MenuCategory[])
-      }
-      items={(items ?? []) as MenuItem[]}
-      activeSeason={activeSeason}
-    />
+    <>
+      <MenuCatalogue
+        categories={
+          categoryError ? [] : ((categories ?? []) as MenuCategory[])
+        }
+        items={(items ?? []) as MenuItem[]}
+        activeSeason={activeSeason}
+      />
+
+      <MysteryBoxesMenuSection
+        boxes={mysteryBoxes}
+        items={mysteryBoxItems}
+      />
+    </>
   );
 }
