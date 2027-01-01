@@ -251,9 +251,11 @@ function selectSuggestion(item: MenuItem) {
             </div>
           )}
 
-          {item.is_seasonal && (
-            <span className="mc-seasonal-badge">✦ Seasonal</span>
-          )}
+       {item.is_seasonal && (
+  <span className="mc-seasonal-badge">
+    ✦ {activeSeason === "in_season" ? "In Season" : "Out of Season"}
+  </span>
+)}
         </div>
 
         <div className="mc-food-details">
