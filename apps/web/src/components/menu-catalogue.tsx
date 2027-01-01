@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type ActiveSeason = "in_season" | "off_season";
 
@@ -54,6 +54,22 @@ const [showSuggestions, setShowSuggestions] = useState(false);
 const [selectedCategory, setSelectedCategory] = useState("all");
 const [seasonalOnly, setSeasonalOnly] = useState(false);
 const [cartMessage, setCartMessage] = useState("");
+
+
+const [showBackToTop, setShowBackToTop] = useState(false);
+
+useEffect(() => {
+  const updateVisibility = () => {
+    setShowBackToTop(window.scrollY > 500);
+  };
+
+  updateVisibility();
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+
+  return () => {
+    window.removeEventListener("scroll", updateVisibility);
+  };
+}, []);
 
   function addToCart(item: MenuItem) {
     const price =
