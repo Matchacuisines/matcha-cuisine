@@ -73,6 +73,10 @@ export const PERMISSIONS = [
   "staff.suspend",
   "staff.view_audit_log",
 
+// Menu management
+"menu.manage",
+"menu.publish",
+
   // Roles and permission configuration
   "roles.create",
   "roles.edit",
