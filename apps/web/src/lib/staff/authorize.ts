@@ -1,4 +1,3 @@
-
 import "server-only";
 
 import { NextResponse } from "next/server";
@@ -279,6 +278,8 @@ export async function getVerifiedStaffAccess():
     "staff.link_account",
     "staff.verify_identity",
     "settings.view",
+"menu.manage",
+"menu.publish",
     "settings.manage",
     "security.manage",
     "audit.retention.configure",
